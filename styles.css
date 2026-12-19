@@ -1207,7 +1207,7 @@ a {
     --fnd-card-shadow:   rgba(0,0,0,0.05);
     --fnd-seg-shadow:    rgba(0,0,0,0.10);
     --fnd-primary:       #1C1917;   /* Color.primary (near-black, warm) */
-    --fnd-secondary:     #6E675F;   /* darker than Color.secondary so small text passes WCAG AA */
+    --fnd-secondary:     #625B54;   /* darker than Color.secondary so small text passes WCAG AA */
     --fnd-on-accent:     #2F2318;   /* dark text on the accent passes AA; white on #F38C03 does not */
 
     /* ---- Spacing / radii tokens ---- */

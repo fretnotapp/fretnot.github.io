@@ -226,6 +226,14 @@ document.addEventListener('DOMContentLoaded', function() {
     var layers  = root.querySelectorAll(".fnd-layer");
     var layerA  = layers[0], layerB = layers[1];
 
+    // Optional mode: data-mode="manual" plays only the typed-by-hand frames,
+    // "pro" only the Pro frames; no attribute plays the full loop.
+    function pick(mode) {
+      if (mode === "manual") return FRAMES.filter(function (f) { return f.manual; });
+      if (mode === "pro") return FRAMES.filter(function (f) { return !f.manual; });
+      return FRAMES;
+    }
+    var frames = pick(root.getAttribute("data-mode"));
     var step = -1;
     var elapsed = 0;
     var activeLayer = layerA;
@@ -258,15 +266,24 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function advance() {
-      step = (step + 1) % FRAMES.length;
-      render(FRAMES[step]);
+      step = (step + 1) % frames.length;
+      render(frames[step]);
     }
+
+    // Switch mode from outside (the landing page's step 2 toggle).
+    root.fretnotSetMode = function (mode) {
+      root.setAttribute("data-mode", mode);
+      frames = pick(mode);
+      step = -1;
+      elapsed = 0;
+      advance();
+    };
 
     // Main clock: 0.1s tick, advance when the frame's hold elapses (app parity).
     advance();
     setInterval(function () {
       elapsed += 0.1;
-      if (elapsed + 0.001 >= FRAMES[step].hold) {
+      if (elapsed + 0.001 >= frames[step].hold) {
         elapsed = 0;
         advance();
       }
