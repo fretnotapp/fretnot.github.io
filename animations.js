@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="fnd-capo-row">' +
           '<span class="fnd-capo-label">Capo</span>' + pills +
         '</div>' +
-        '<div class="fnd-hint">Working out the chord shapes and capo yourself.</div>' +
+        '<div class="fnd-hint">Add the chord shapes and capo yourself, from YouTube tutorials or other sites and apps.</div>' +
       '</div>';
   }
 

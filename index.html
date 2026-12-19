@@ -454,11 +454,6 @@
       /* Step 1 screenshot placeholder */
       .shot-slot { width:min(290px,72vw); aspect-ratio:960/1962; border-radius:42px; border:3px dashed rgba(61,46,31,.25); background:repeating-linear-gradient(135deg, rgba(229,112,32,.07) 0 14px, transparent 14px 28px); display:grid; place-items:center; text-align:center; padding:24px; color:var(--mute); font-size:15px; font-weight:700; }
 
-      /* Who made it */
-      .maker { background-color:var(--cream); padding:8px 0 64px; }
-      .maker .card { background:var(--paper); border-radius:28px; padding:28px 22px; position:relative; }
-      .maker .lede a { font-weight:700; color:var(--ink); text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:3px; }
-
       /* FAQ, with answers that slide open */
       #faq { background-color:var(--cream); padding:8px 0 72px; scroll-margin-top:var(--navh); }
       #faq .wrap { display:grid; gap:28px; }
@@ -515,7 +510,6 @@
         .s2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"head demo" "toggle demo" "panels demo"; column-gap:80px; row-gap:24px; align-items:start; }
         .s2-demo { align-self:center; }
         .shot, .shot-slot { width:min(320px,100%); }
-        .maker .card { padding:48px 56px; }
         #faq .wrap { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:80px; align-items:start; }
         #faq .side { position:sticky; top:calc(var(--navh) + 32px); }
         .final > .inner { padding:120px 0 136px; }
@@ -605,7 +599,7 @@
       <div data-reveal>
         <div class="step-tag"><em>1</em>Step one</div>
         <h2 class="h2">Find a song you&nbsp;love.</h2>
-        <p class="lede">Search Spotify and the song comes in with its album art, or type it in yourself. You can also import a whole Spotify playlist, and every song lands in your&nbsp;songbook.</p>
+        <p class="lede">Think of the song you&rsquo;d most like to play. Search for it, and it&rsquo;s in your songbook, album art and all, before you&rsquo;ve even tuned&nbsp;up.</p>
         <ul class="tags"><li>Spotify search</li><li>Playlist import</li><li>Type it in</li></ul>
       </div>
       <div class="visual" data-reveal style="--i:1">
@@ -624,7 +618,7 @@
         <div class="s2-head" data-reveal>
           <div class="step-tag"><em>2</em>Step two</div>
           <h2 class="h2">Add the&nbsp;chords.</h2>
-          <p class="lede">Type them in yourself for free, or let Fret Not Pro find chords at your skill&nbsp;level.</p>
+          <p class="lede">Get chords your fingers can play today. Type in the ones you have, or let Fret Not Pro find them at your&nbsp;level.</p>
         </div>
         <div class="s2-toggle" data-reveal style="--i:1">
           <div class="seg" role="group" aria-label="Ways to add chords">
@@ -653,7 +647,7 @@
         <div class="s2-panels" data-reveal style="--i:3" aria-live="polite">
           <div class="panel show" data-panel="manual">
             <h3>Type them in</h3>
-            <p>Already have the chords? Type them in, and each one gets a finger-by-finger diagram. You work out the shapes and the capo yourself. For Jolene, that means C#m, E, and B, barre chords that are hard when you&rsquo;re starting&nbsp;out.</p>
+            <p>Already have the chords? Type them in, and each one gets a finger-by-finger diagram. You add the shapes and the capo yourself, from YouTube tutorials or other sites and&nbsp;apps.</p>
           </div>
           <div class="panel" data-panel="pro" hidden>
             <h3>Get chords at your skill level</h3>
@@ -675,7 +669,7 @@
         <div data-reveal>
           <div class="step-tag"><em>3</em>Step three</div>
           <h2 class="h2">Practice it, all on one&nbsp;screen.</h2>
-          <p class="lede">Every chord shows where each finger goes, with the strumming pattern, capo, and tuning beside it. Paste in a link to the YouTube tutorial you learned from, or to wherever you found the chords, so it&rsquo;s one tap away while you play. Then play the record from Spotify and strum&nbsp;along.</p>
+          <p class="lede">Prop up your phone and play. The chords, the strumming, and the tutorial you learned it from are all right there, so you keep playing instead of&nbsp;searching.</p>
           <ul class="tags"><li>Finger-by-finger diagrams</li><li>Strumming</li><li>Capo</li><li>Tuner for every tuning</li><li>Spotify play-along</li><li>Your notes</li><li>YouTube tutorial link</li><li>Link to your chord source</li></ul>
         </div>
         <div class="visual" data-reveal style="--i:1"><img src="images/2_0/song_details_chords.png" alt="A song in Fret Not showing its chords, capo position and strumming pattern" class="shot"></div>
@@ -691,7 +685,7 @@
         <div data-reveal>
           <div class="step-tag"><em>4</em>Step four</div>
           <h2 class="h2">Build a songbook you can&nbsp;play.</h2>
-          <p class="lede">Keep track of every song you&rsquo;re learning. Each one stays saved with its chords, capo, and strumming. A month from now, you open it and play it again, for yourself or for&nbsp;friends.</p>
+          <p class="lede">Weeks later, open a song and pick up right where you left off. Your songbook grows with every song you learn, and each one is ready when you&nbsp;are.</p>
           <ul class="tags"><li>Filter by chord</li><li>Filter by capo</li><li>Star your favorites</li><li>See chords from your songbook</li></ul>
         </div>
         <div class="visual" data-reveal style="--i:1"><img src="images/2_0/song_list.png" alt="The song list in Fret Not with filters and search" class="shot"></div>
@@ -699,17 +693,6 @@
     </div>
   </section>
 </div>
-
-<!-- Who made it -->
-<section class="maker grain">
-  <div class="wrap">
-    <div class="card" data-reveal>
-      <p class="kicker">Who made it</p>
-      <h2 class="h2">Built by a beginner, for&nbsp;beginners.</h2>
-      <p class="lede">Alexa Kaminsky is a product designer who started learning guitar and kept forgetting the songs from YouTube tutorials. Fret Not began as the app Alexa needed. It won&rsquo;t teach you technique. It&rsquo;s what you open between lessons, to play the songs you&rsquo;re&nbsp;learning. <a href="/creation-story.html">Read how it started</a></p>
-    </div>
-  </div>
-</section>
 
 <!-- FAQ -->
 <section id="faq" class="grain">
