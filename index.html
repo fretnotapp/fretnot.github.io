@@ -285,187 +285,256 @@
     }
     </script>
 
+    <script>document.documentElement.classList.add('js')</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Figtree:wght@400..800&family=Caveat:wght@600..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style>
-      :root { --ink:#2B1F14; --brown:#3D2E1F; --night:#1E150D; --orange:#E57020; --flame:#E57020; --deep:#B35A00; --paper:#F6F0E8; --cream:#FBF8F4; --mute:#6D5A4A; }
+      /* Warm version. Written mobile first: base rules are for phones, min-width queries widen the layout. */
+      :root {
+        --cream:#FBF6EE; --paper:#F3E9DA; --sand:#E9D8C1; --ink:#2F2318; --brown:#3D2E1F; --mute:#6D5A4A;
+        --orange:#E57020; --deep:#B35A00; --navh:61px;
+        --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+        --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .24 0 0 0 0 .17 0 0 0 0 .1 0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        interpolate-size: allow-keywords;
+      }
       html { scroll-behavior:smooth; }
-      body { margin:0; background:var(--cream); color:var(--ink); font-family:"Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-stretch:100%; -webkit-font-smoothing:antialiased; text-wrap:pretty; overflow-x:clip; }
+      body { margin:0; background:var(--cream); color:var(--ink); font:17px/1.6 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; text-wrap:pretty; overflow-x:clip; }
       a { color:var(--orange); text-decoration:none; }
       img { max-width:100%; }
-      .wrap { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,40px); }
-      .disp { font-stretch:78%; font-weight:900; letter-spacing:-0.02em; line-height:0.92; text-transform:uppercase; margin:0; }
-      .h2 { font-stretch:88%; font-weight:850; letter-spacing:-0.025em; line-height:0.98; font-size:clamp(40px,6.2vw,84px); margin:0; }
-      .lede { font-size:clamp(18px,1.6vw,21px); line-height:1.55; max-width:34em; margin:24px 0 0; }
-      .kicker { font-stretch:100%; font-weight:700; font-size:14px; letter-spacing:0.02em; color:var(--orange); margin:0 0 18px; display:flex; align-items:center; gap:10px; }
-      .kicker::before { content:""; width:28px; height:2px; background:currentColor; }
-      .btn { display:inline-flex; align-items:center; gap:11px; font-weight:800; font-size:17px; padding:18px 34px; border-radius:999px; transition:transform .2s cubic-bezier(.3,.7,.4,1), background .2s, box-shadow .2s; }
-      .btn:hover { transform:translateY(-3px) rotate(-1deg); }
-      .btn-o { background:var(--orange); color:#fff; box-shadow:0 14px 34px rgba(229,112,32,.35); }
-      .btn-o:hover { background:var(--deep); color:#fff; }
-      .btn-w { background:#fff; color:var(--deep); box-shadow:0 14px 34px rgba(0,0,0,.2); }
-      .btn-w:hover { color:var(--ink); }
+      .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+      .grain { background-image:var(--grain); }
+      h1, .h2, h3, .disp { font-family:"Gabarito", "Figtree", sans-serif; }
+      .h2 { margin:0; font-weight:800; font-size:clamp(34px,8.5vw,68px); line-height:1; letter-spacing:-0.03em; }
+      .lede { margin:18px 0 0; font-size:clamp(17px,4.4vw,20px); line-height:1.6; color:var(--mute); max-width:34em; }
+      .kicker { margin:0 0 14px; font-weight:700; font-size:14px; color:var(--orange); display:flex; align-items:center; gap:10px; }
+      .kicker::before { content:""; width:22px; height:3px; border-radius:3px; background:currentColor; }
+      .hand { font-family:"Caveat", cursive; font-weight:700; color:var(--brown); }
+      .btn { display:flex; justify-content:center; align-items:center; gap:11px; min-height:56px; padding:0 30px; border-radius:999px; font-weight:800; font-size:17px; transition:transform .35s var(--spring), box-shadow .35s var(--ease), background .2s; }
+      .btn:active { transform:scale(.97); }
+      .btn-o { background:var(--orange); color:#fff; box-shadow:0 12px 28px rgba(229,112,32,.32); }
+      .btn-w { background:#fff; color:var(--deep); box-shadow:0 12px 28px rgba(61,46,31,.22); }
+      :focus-visible { outline:3px solid var(--orange); outline-offset:3px; border-radius:8px; }
+
+      /* Wavy section edges */
+      .edge { position:relative; }
+      .wave { position:absolute; left:0; top:1px; width:100%; height:clamp(18px,4vw,44px); transform:translateY(-100%); display:block; fill:currentColor; pointer-events:none; }
+
+      /* Reveal on scroll (only when JS runs; content stays visible without it) */
+      .js [data-reveal] { opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--i,0) * 90ms); }
+      .js [data-reveal].in { opacity:1; transform:none; }
 
       /* Hero */
-      .hero { display:block; min-height:0; position:relative; background:var(--night); color:#fff; overflow:hidden; }
-      .hero::before { content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
-        background:
-          repeating-linear-gradient(90deg, transparent 0 calc(16.6% - 2px), rgba(255,255,255,.06) calc(16.6% - 2px) 16.6%),
-          repeating-linear-gradient(180deg, transparent 0 58px, rgba(243,140,3,.10) 58px 59px); }
-      .hero .wrap { position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(24px,4vw,56px); align-items:center; padding-top:clamp(56px,8vw,110px); padding-bottom:clamp(56px,8vw,110px); }
-      .hero h1 { font-size:clamp(60px,9.4vw,126px); }
-      .hero h1 span { display:block; }
-      .hero .sub { margin:22px 0 0; font-stretch:90%; font-weight:800; font-size:clamp(24px,3vw,36px); letter-spacing:-0.015em; line-height:1.1; color:var(--flame); }
-      .hero .lede { color:rgba(255,255,255,.78); max-width:30em; }
-      .hero .cta-row { display:flex; gap:18px 24px; align-items:center; flex-wrap:wrap; margin-top:36px; }
-      .hero .meta { font-size:15px; color:rgba(255,255,255,.65); line-height:1.5; }
-      .hero .meta b { color:var(--flame); letter-spacing:2px; font-weight:400; }
-      .phone-stage { position:relative; display:flex; justify-content:center; }
-      .phone-stage img { width:min(330px,70vw); transform:rotate(4deg); filter:drop-shadow(0 40px 60px rgba(0,0,0,.55)); }
+      .hero { display:block; min-height:0; position:relative; overflow:hidden; background-color:var(--cream); padding:36px 0 56px; }
+      .hero::after { content:""; position:absolute; width:120vw; max-width:900px; aspect-ratio:1; right:-45vw; top:42%; border-radius:50%; background:radial-gradient(closest-side, rgba(229,112,32,.20), rgba(229,112,32,0)); pointer-events:none; }
+      .hero .wrap { position:relative; z-index:1; display:grid; gap:36px; }
+      .hero h1 { margin:0; font-weight:850; font-size:clamp(48px,13.5vw,116px); line-height:.94; letter-spacing:-0.04em; }
+      .hero h1 .w { display:inline-block; }
+      .js .hero h1 .w { opacity:0; transform:translateY(.45em) rotate(3deg); animation:rise .9s var(--ease) forwards; animation-delay:calc(120ms + var(--i) * 90ms); }
+      @keyframes rise { to { opacity:1; transform:none; } }
+      .u { position:relative; display:inline-block; }
+      .u svg { position:absolute; left:-2%; bottom:-.12em; width:104%; height:.32em; overflow:visible; }
+      .u path { fill:none; stroke:var(--orange); stroke-width:7; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; }
+      .js .u path { stroke-dashoffset:1; animation:draw 1s var(--ease) .75s forwards; }
+      @keyframes draw { to { stroke-dashoffset:0; } }
+      .hero .sub { margin:18px 0 0; font-family:"Gabarito",sans-serif; font-weight:700; font-size:clamp(22px,6vw,32px); line-height:1.15; letter-spacing:-0.02em; color:var(--orange); }
+      .hero .lede { max-width:30em; }
+      .cta-row { display:grid; gap:16px; margin-top:28px; }
+      .meta { font-size:15px; color:var(--mute); line-height:1.5; text-align:center; }
+      .meta b { color:var(--orange); letter-spacing:2px; font-weight:400; }
+      .js .hero .sub, .js .hero .lede, .js .cta-row, .js .hero .kicker { opacity:0; animation:fade .8s var(--ease) forwards; }
+      .js .hero .kicker { animation-delay:.05s; } .js .hero .sub { animation-delay:.55s; } .js .hero .lede { animation-delay:.7s; } .js .cta-row { animation-delay:.85s; }
+      @keyframes fade { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+      .phone-stage { position:relative; display:flex; justify-content:center; padding-top:40px; }
+      .phone-stage img { width:min(300px,74vw); transform:rotate(3deg); filter:drop-shadow(0 30px 40px rgba(61,46,31,.28)); }
+      .js .phone-stage img { opacity:0; transform:translateY(80px) rotate(10deg); animation:land 1.2s var(--spring) .5s forwards; }
+      @keyframes land { to { opacity:1; transform:rotate(3deg); } }
+      .note-hero { position:absolute; z-index:2; left:2%; top:0; width:150px; font-size:24px; line-height:1; transform:rotate(-6deg); }
+      .note-hero svg { display:block; width:70px; height:44px; margin:4px 0 0 52px; overflow:visible; }
+      .note-hero path { fill:none; stroke:var(--brown); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+      .js .note-hero { opacity:0; animation:fade .8s var(--ease) 1.5s forwards; }
 
-
-      /* Problem */
-      .problem { padding:clamp(64px,8vw,110px) 0; }
-      .why { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px,6vw,96px); align-items:center; }
-      .figs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px clamp(20px,3vw,40px); }
-      .figs .n { font-stretch:66%; font-weight:900; white-space:nowrap; font-size:clamp(64px,8vw,112px); line-height:.85; color:var(--orange); letter-spacing:-0.03em; }
-      .figs p { margin:12px 0 0; font-size:16px; line-height:1.45; color:var(--mute); }
+      /* Why */
+      .problem { background-color:var(--cream); padding:24px 0 72px; }
+      .figs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 20px; margin-bottom:36px; }
+      .figs .n { font-family:"Gabarito",sans-serif; font-weight:900; font-size:clamp(40px,11.5vw,104px); line-height:.85; letter-spacing:-0.04em; color:var(--orange); white-space:nowrap; }
+      .figs p { margin:10px 0 0; font-size:15px; line-height:1.45; color:var(--mute); }
       .figs .src { grid-column:1/-1; font-size:13px; margin:0; }
       .figs .src a { color:var(--mute); text-decoration:underline; }
-      .problem .h2 { font-size:clamp(36px,4.6vw,64px); }
-      .problem .lede { color:var(--mute); }
+      .problem .h2 { font-size:clamp(32px,8vw,58px); }
 
-      /* How it works: overview + rail */
-      .how { background:var(--night); color:#fff; padding:clamp(80px,10vw,140px) 0 clamp(56px,7vw,90px); }
-      .how .lede { color:rgba(255,255,255,.72); }
-      .steps-overview { list-style:none; margin:clamp(48px,6vw,80px) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:relative; }
-      .steps-overview::before { content:""; position:absolute; left:0; right:0; top:clamp(46px,6vw,78px); height:2px; background:linear-gradient(90deg,var(--flame),var(--orange) 50%,rgba(255,255,255,.25)); }
-      .steps-overview a { display:block; color:#fff; padding-right:24px; position:relative; }
-      .steps-overview .num { font-stretch:62%; font-weight:900; font-size:clamp(96px,12vw,160px); line-height:.8; color:transparent; -webkit-text-stroke:2px var(--flame); display:inline-block; background:var(--night); padding-right:14px; transition:color .25s, transform .25s; }
-      .steps-overview a:hover .num { color:var(--flame); transform:translateY(-6px); }
-      .steps-overview b { display:block; margin-top:20px; font-stretch:88%; font-weight:850; font-size:clamp(20px,2vw,26px); letter-spacing:-0.01em; }
-      .steps-overview span { display:block; margin-top:8px; font-size:15px; line-height:1.5; color:rgba(255,255,255,.65); }
+      /* How it works */
+      .how { color:var(--paper); }
+      .how > .inner { background-color:var(--paper); color:var(--ink); padding:56px 0 64px; }
+      .steps-overview { list-style:none; margin:36px 0 0; padding:0; display:grid; gap:22px; position:relative; }
+      .steps-overview::before { content:""; position:absolute; left:27px; top:28px; bottom:28px; width:0; border-left:3px dashed rgba(229,112,32,.45); transform-origin:top; transform:scaleY(var(--draw,1)); transition:transform 1.4s var(--ease); }
+      .js .steps-overview:not(.in) { --draw:0; }
+      .steps-overview a { display:grid; grid-template-columns:56px minmax(0,1fr); gap:16px; align-items:start; color:var(--ink); }
+      .steps-overview .num { position:relative; z-index:1; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:var(--orange); color:#fff; font-family:"Gabarito",sans-serif; font-weight:900; font-size:28px; box-shadow:0 8px 18px rgba(229,112,32,.3); transition:transform .4s var(--spring); }
+      .js .steps-overview:not(.in) .num { transform:scale(0); }
+      .js .steps-overview.in li:nth-child(2) .num { transition-delay:.2s; } .js .steps-overview.in li:nth-child(3) .num { transition-delay:.4s; } .js .steps-overview.in li:nth-child(4) .num { transition-delay:.6s; }
+      .steps-overview a:hover .num { transform:rotate(-8deg) scale(1.06); }
+      .steps-overview b { display:block; margin-top:6px; font-family:"Gabarito",sans-serif; font-weight:800; font-size:21px; letter-spacing:-0.01em; }
+      .steps-overview .txt > span { display:block; margin-top:4px; font-size:16px; line-height:1.5; color:var(--mute); }
 
-      .rail { position:sticky; top:60px; z-index:20; background:rgba(30,21,13,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.08); }
-      .rail ol { list-style:none; margin:0 auto; padding:0 clamp(18px,4vw,40px); max-width:1240px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
-      .rail a { display:flex; align-items:center; gap:10px; padding:14px 0 12px; color:rgba(255,255,255,.45); font-size:14px; font-weight:700; border-bottom:3px solid rgba(255,255,255,.12); transition:color .25s, border-color .25s; }
-      .rail a em { font-style:normal; font-stretch:62%; font-weight:900; font-size:24px; line-height:1; }
-      .rail a.on { color:#fff; border-color:var(--flame); }
-      .rail a.done { color:rgba(255,255,255,.7); border-color:var(--orange); }
+      /* Sticky step rail with progress */
+      .rail { position:sticky; top:var(--navh); z-index:20; background:rgba(251,246,238,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(61,46,31,.08); }
+      .rail ol { list-style:none; margin:0 auto; padding:0 8px; max-width:1180px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .rail a { display:flex; flex-direction:column; align-items:center; gap:2px; min-height:52px; justify-content:center; color:var(--mute); font-size:12px; font-weight:700; text-align:center; transition:color .3s; }
+      .rail a em { font-style:normal; font-family:"Gabarito",sans-serif; font-weight:900; font-size:17px; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:var(--sand); color:var(--brown); transition:background .3s, color .3s, transform .4s var(--spring); }
+      .rail a.on { color:var(--ink); } .rail a.on em { background:var(--orange); color:#fff; transform:scale(1.15); }
+      .rail a.done em { background:var(--brown); color:#fff; }
+      .rail .bar { height:3px; background:rgba(61,46,31,.08); }
+      .rail .bar span { display:block; height:100%; width:100%; background:var(--orange); transform-origin:left; transform:scaleX(var(--p,0)); }
 
       /* Step chapters */
-      .chapter { position:relative; padding:clamp(80px,10vw,140px) 0; overflow:hidden; scroll-margin-top:110px; }
-      .chapter .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(40px,6vw,96px); align-items:center; }
-      .chapter.flip .visual { order:-1; }
-      .chapter .bignum { position:absolute; top:clamp(10px,2vw,30px); right:clamp(-10px,1vw,30px); font-stretch:62%; font-weight:900; font-size:clamp(220px,34vw,460px); line-height:.8; color:currentColor; opacity:.06; pointer-events:none; user-select:none; }
-      .chapter.flip .bignum { right:auto; left:clamp(-10px,1vw,30px); }
-      .step-tag { display:inline-flex; align-items:center; gap:12px; font-weight:800; font-size:14px; margin-bottom:22px; }
-      .step-tag em { font-style:normal; font-stretch:62%; font-weight:900; font-size:22px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--orange); color:#fff; }
-      .chapter .h2 { font-size:clamp(40px,5.4vw,76px); }
-      .chapter .lede { color:var(--mute); }
-      .chapter .visual { display:flex; justify-content:center; position:relative; }
-      .shot { width:min(310px,72vw); filter:drop-shadow(0 36px 50px rgba(30,21,13,.28)); transition:transform .4s cubic-bezier(.3,.7,.4,1); }
-      .shot:hover { transform:translateY(-8px) rotate(-1.5deg); }
-      .tags { display:flex; flex-wrap:wrap; gap:10px; margin:30px 0 0; padding:0; list-style:none; }
-      .tags li { font-size:15px; font-weight:700; padding:9px 16px; border-radius:999px; border:2px solid currentColor; }
-      .fine { margin:22px 0 0; font-size:15px; line-height:1.6; }
+      .chapter { padding:64px 0 80px; scroll-margin-top:calc(var(--navh) + 56px); }
+      .chapter .wrap { display:grid; gap:40px; }
+      .step-tag { display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:14px; margin-bottom:16px; }
+      .step-tag em { font-style:normal; font-family:"Gabarito",sans-serif; font-weight:900; font-size:20px; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--orange); color:#fff; }
+      .chapter .h2 { font-size:clamp(34px,9vw,64px); }
+      .visual { display:flex; justify-content:center; position:relative; }
+      .shot { width:min(290px,72vw); filter:drop-shadow(0 28px 36px rgba(47,35,24,.25)); transform:translateY(var(--py,0px)) rotate(var(--r,-2deg)); }
+      .js .visual[data-reveal] { transform:translateY(60px) rotate(4deg); transition-duration:1s, 1.1s; transition-timing-function:var(--ease), var(--spring); }
+      .js .visual[data-reveal].in { transform:none; }
+      .tags { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 0; padding:0; list-style:none; }
+      .tags li { font-size:15px; font-weight:700; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.7); border:1.5px solid rgba(61,46,31,.12); }
+      .js .tags li { opacity:0; transform:translateY(10px) scale(.95); transition:opacity .5s var(--ease), transform .5s var(--spring); }
+      .js .in .tags li { opacity:1; transform:none; }
+      .js .in .tags li:nth-child(2){transition-delay:.06s}.js .in .tags li:nth-child(3){transition-delay:.12s}.js .in .tags li:nth-child(4){transition-delay:.18s}.js .in .tags li:nth-child(5){transition-delay:.24s}.js .in .tags li:nth-child(6){transition-delay:.3s}.js .in .tags li:nth-child(7){transition-delay:.36s}
 
-      .c1 { background:var(--cream); color:var(--ink); }
-      .c2 { background:var(--orange); color:#fff; }
-      .c2 .lede, .c2 .fine { color:rgba(255,255,255,.92); }
-      .c2 .fine a { color:#fff; text-decoration:underline; }
+      .c1 { background-color:var(--cream); }
+      .c2 { color:var(--orange); } .c2 > .inner { background-color:var(--orange); color:#fff; }
       .c2 .step-tag em { background:#fff; color:var(--orange); }
-      .c2 .bignum { opacity:.14; }
-      .c3 { background:var(--night); color:#fff; }
-      .c3 .lede { color:rgba(255,255,255,.72); }
-      .c3 .tags li { border-color:rgba(255,255,255,.25); color:#fff; }
-      .c4 { background:var(--paper); color:var(--ink); }
-      .c4 .tags li { border-color:rgba(43,31,20,.2); }
-      .swap { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:30px; font-stretch:80%; font-weight:900; font-size:clamp(24px,2.6vw,34px); line-height:1; }
-      .swap s { opacity:.6; text-decoration-thickness:3px; }
-      .swap span { background:#fff; color:var(--orange); padding:10px 16px; border-radius:14px; }
-      .c2 .fretnot-demo { transform:rotate(-1.5deg); filter:drop-shadow(0 30px 50px rgba(90,40,0,.35)); }
+      .c2 .fretnot-demo { transform:rotate(-1.5deg); filter:drop-shadow(0 26px 40px rgba(110,45,0,.35)); }
+      .c3 { color:var(--brown); } .c3 > .inner { background-color:var(--brown); color:#fff; }
+      .c3 .lede { color:rgba(255,255,255,.78); }
+      .c3 .tags li { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff; }
+      .c3 .shot { filter:drop-shadow(0 28px 36px rgba(0,0,0,.4)); --r:2deg; }
+      .c4 { color:var(--paper); } .c4 > .inner { background-color:var(--paper); color:var(--ink); }
+      .c2 > .inner, .c3 > .inner, .c4 > .inner { padding:64px 0 80px; }
+      .c2, .c3, .c4 { padding:0; }
 
-      .paths { display:grid; gap:14px; margin-top:30px; }
-      .path { border:2px solid rgba(255,255,255,.4); border-radius:20px; padding:20px 22px; }
-      .path h3 { margin:0; font-stretch:88%; font-weight:850; font-size:clamp(21px,2vw,26px); letter-spacing:-0.01em; line-height:1.1; }
-      .path p { margin:8px 0 0; font-size:16px; line-height:1.55; color:rgba(255,255,255,.92); }
-      .path .path-tag { margin:0 0 8px; display:inline-block; font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.2); color:#fff; }
-      .path.pro { background:#fff; border-color:#fff; color:var(--ink); box-shadow:0 24px 50px rgba(90,40,0,.3); }
+      /* Step 2: free vs Pro */
+      .paths { display:grid; gap:12px; margin-top:24px; }
+      .path { border:2px solid rgba(255,255,255,.45); border-radius:22px; padding:18px 20px; }
+      .path h3 { margin:0; font-weight:800; font-size:22px; letter-spacing:-0.01em; line-height:1.15; }
+      .path p { margin:6px 0 0; font-size:16px; line-height:1.55; color:rgba(255,255,255,.92); }
+      .path .path-tag { margin:0 0 8px; display:inline-block; font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.22); color:#fff; }
+      .path.pro { background:#fff; border-color:#fff; color:var(--ink); box-shadow:0 22px 44px rgba(110,45,0,.28); }
       .path.pro p { color:var(--mute); }
       .path.pro .path-tag { background:var(--orange); }
-      .path.pro .swap { margin-top:18px; font-size:clamp(20px,2vw,26px); }
-      .path.pro .swap s { color:var(--ink); }
-      .path.pro .swap span { background:var(--orange); color:#fff; }
-      .path.pro .fine { margin-top:14px; font-size:14px; }
+      .swap { display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; margin-top:16px; font-family:"Gabarito",sans-serif; font-weight:900; font-size:22px; line-height:1; }
+      .swap s { position:relative; text-decoration:none; color:var(--mute); }
+      .swap s::after { content:""; position:absolute; left:-4%; top:52%; height:3px; width:108%; background:var(--orange); border-radius:3px; transform-origin:left; transform:scaleX(1) rotate(-4deg); }
+      .js .swap s::after { transform:scaleX(0) rotate(-4deg); transition:transform .6s var(--ease) .3s; }
+      .js .in .swap s::after { transform:scaleX(1) rotate(-4deg); }
+      .swap span { background:var(--orange); color:#fff; padding:9px 14px; border-radius:14px; }
+      .js .swap span { opacity:0; transform:scale(.6) rotate(-6deg); transition:opacity .4s var(--ease) .85s, transform .6s var(--spring) .85s; }
+      .js .in .swap span { opacity:1; transform:rotate(-2deg); }
+      .note-swap { margin:10px 0 0; font-size:22px; line-height:1; color:var(--orange); transform:rotate(-3deg); transform-origin:left; }
+      .path.pro .fine { margin-top:12px; font-size:14px; }
       .path.pro .fine a { color:var(--orange); text-decoration:underline; }
-      /* Placeholder for the Spotify search screenshot (step 1) */
-      .shot-slot { width:min(310px,72vw); aspect-ratio:960/1962; border-radius:44px; border:3px dashed rgba(43,31,20,.25); background:repeating-linear-gradient(135deg, rgba(229,112,32,.06) 0 14px, transparent 14px 28px); display:grid; place-items:center; text-align:center; padding:24px; color:var(--mute); font-size:15px; font-weight:700; }
-      .note-chip { position:absolute; right:max(-10px,2vw); top:16%; background:var(--ink); color:#fff; border-radius:16px; padding:12px 16px; transform:rotate(5deg); font-size:14px; font-weight:700; line-height:1.3; box-shadow:0 18px 36px rgba(30,21,13,.3); }
-      .note-chip b { display:block; font-stretch:80%; font-weight:900; font-size:26px; color:var(--flame); }
 
-      /* Bento */
-      .more { padding:clamp(80px,10vw,140px) 0; }
-      .bento { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; margin-top:clamp(40px,5vw,64px); }
-      .tile { border-radius:24px; padding:clamp(24px,3vw,36px); min-height:300px; display:flex; flex-direction:column; justify-content:flex-end; transition:transform .3s cubic-bezier(.3,.7,.4,1); }
-      .tile:hover { transform:translateY(-4px); }
-      .tile h3 { margin:0; font-stretch:85%; font-weight:850; font-size:clamp(24px,2.4vw,32px); letter-spacing:-0.015em; line-height:1.02; }
-      .tile p { margin:12px 0 0; font-size:16px; line-height:1.55; }
-      .tile .big { font-stretch:62%; font-weight:900; font-size:clamp(56px,6vw,84px); line-height:.8; margin-bottom:auto; padding-bottom:20px; letter-spacing:-0.02em; }
-      .t-a { grid-column:span 2; background:var(--ink); color:#fff; } .t-a p { color:rgba(255,255,255,.72); } .t-a .big { color:var(--flame); }
-      .t-b { grid-column:span 2; background:var(--flame); color:var(--night); }
-      .t-c { grid-column:span 2; background:#fff; border:2px solid rgba(43,31,20,.08); } .t-c p { color:var(--mute); }
+      /* Step 1 screenshot placeholder */
+      .shot-slot { width:min(290px,72vw); aspect-ratio:960/1962; border-radius:42px; border:3px dashed rgba(61,46,31,.25); background:repeating-linear-gradient(135deg, rgba(229,112,32,.07) 0 14px, transparent 14px 28px); display:grid; place-items:center; text-align:center; padding:24px; color:var(--mute); font-size:15px; font-weight:700; }
+
+      /* Tools */
+      .more { color:var(--cream); } .more > .inner { background-color:var(--cream); color:var(--ink); padding:64px 0 72px; }
+      .bento { display:grid; gap:14px; margin-top:32px; }
+      .tile { border-radius:26px; padding:24px; min-height:200px; display:flex; flex-direction:column; justify-content:flex-end; transition:transform .5s var(--spring), box-shadow .4s var(--ease); }
+      .tile h3 { margin:0; font-weight:800; font-size:24px; letter-spacing:-0.015em; line-height:1.1; }
+      .tile p { margin:8px 0 0; font-size:16px; line-height:1.55; }
+      .tile .big { font-family:"Gabarito",sans-serif; font-weight:900; font-size:clamp(48px,14vw,72px); line-height:.85; letter-spacing:.02em; margin-bottom:auto; padding-bottom:18px; }
+      .t-b { background:var(--orange); color:var(--ink); }
+      .t-a { background:var(--brown); color:#fff; } .t-a p { color:rgba(255,255,255,.75); }
+      .t-c { background:#fff; border:1.5px solid rgba(61,46,31,.1); } .t-c p { color:var(--mute); }
 
       /* Who made it */
-      .maker { padding:0 0 clamp(80px,10vw,140px); }
-      .maker .wrap { border-top:2px solid rgba(43,31,20,.12); padding-top:clamp(56px,7vw,96px); }
-      .maker .lede { color:var(--mute); }
+      .maker { background-color:var(--cream); padding:8px 0 64px; }
+      .maker .card { background:var(--paper); border-radius:28px; padding:28px 22px; position:relative; }
       .maker .lede a { font-weight:700; text-decoration:underline; }
 
-      /* FAQ */
-      #faq { padding:0 0 clamp(80px,10vw,140px); scroll-margin-top:80px; }
-      #faq .wrap { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(32px,6vw,96px); align-items:start; }
-      #faq .side { position:sticky; top:100px; }
-      #faq details { border-top:2px solid rgba(43,31,20,.12); }
-      #faq details:last-child { border-bottom:2px solid rgba(43,31,20,.12); }
-      #faq summary { list-style:none; cursor:pointer; padding:22px 0; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+      /* FAQ, with answers that slide open */
+      #faq { background-color:var(--cream); padding:8px 0 72px; scroll-margin-top:var(--navh); }
+      #faq .wrap { display:grid; gap:28px; }
+      #faq details { border-top:1.5px solid rgba(61,46,31,.14); }
+      #faq details:last-child { border-bottom:1.5px solid rgba(61,46,31,.14); }
+      #faq summary { list-style:none; cursor:pointer; padding:18px 0; min-height:44px; display:flex; justify-content:space-between; align-items:center; gap:14px; }
       #faq summary::-webkit-details-marker { display:none; }
       #faq summary::marker { content:""; }
-      #faq summary h3 { margin:0; font-stretch:90%; font-size:clamp(18px,1.7vw,21px); font-weight:800; letter-spacing:-0.01em; }
-      #faq summary::after { content:"+"; flex-shrink:0; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--paper); font-size:22px; font-weight:600; color:var(--orange); transition:transform .25s cubic-bezier(.4,0,.2,1), background .25s, color .25s; }
-      #faq details[open] summary::after { transform:rotate(45deg); background:var(--orange); color:#fff; }
-      #faq summary:hover h3 { color:var(--orange); }
-      #faq .faq-a { padding:0 52px 24px 0; font-size:17px; line-height:1.65; color:var(--mute); }
+      #faq summary h3 { margin:0; font-size:18px; font-weight:700; letter-spacing:-0.005em; line-height:1.3; }
+      #faq summary::after { content:"+"; flex-shrink:0; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--paper); font-size:22px; font-weight:600; color:var(--orange); transition:transform .4s var(--spring), background .3s, color .3s; }
+      #faq details[open] summary::after { transform:rotate(135deg); background:var(--orange); color:#fff; }
+      #faq details::details-content { block-size:0; overflow:hidden; transition:block-size .45s var(--ease), content-visibility .45s allow-discrete; }
+      #faq details[open]::details-content { block-size:auto; }
+      #faq .faq-a { padding:0 0 22px; font-size:16.5px; line-height:1.65; color:var(--mute); }
 
-      /* Final CTA */
-      .final { background:var(--orange); color:#fff; padding:clamp(80px,11vw,150px) 0; position:relative; overflow:hidden; }
-      .final .disp { font-size:clamp(52px,8.4vw,120px); max-width:14ch; }
+      /* Final call to action */
+      .final { color:var(--orange); } .final > .inner { background-color:var(--orange); color:#fff; padding:72px 0 88px; position:relative; overflow:hidden; }
+      .final .disp { margin:0; font-weight:850; font-size:clamp(46px,12.5vw,108px); line-height:.95; letter-spacing:-0.04em; max-width:12ch; }
       .final .lede { color:rgba(255,255,255,.92); }
-      .final .btn { margin-top:36px; }
-      .reasons { list-style:none; margin:28px 0 0; padding:0; display:grid; gap:12px; }
-      .reasons li { display:flex; gap:12px; align-items:flex-start; font-size:clamp(17px,1.6vw,20px); font-weight:700; line-height:1.35; }
+      .reasons { list-style:none; margin:24px 0 0; padding:0; display:grid; gap:12px; }
+      .reasons li { display:flex; gap:12px; align-items:flex-start; font-size:17px; font-weight:700; line-height:1.4; }
       .reasons svg { flex:none; margin-top:1px; }
-      .final .ring { position:absolute; right:-6vw; bottom:-8vw; width:min(46vw,560px); aspect-ratio:1; border-radius:50%; border:clamp(28px,5vw,64px) solid rgba(255,255,255,.12); box-shadow:inset 0 0 0 clamp(28px,5vw,64px) rgba(30,21,13,.08); }
+      .final .btn { margin-top:32px; }
+      .final .hand { margin:18px 0 0; font-size:28px; color:#fff; transform:rotate(-2deg); transform-origin:left; }
+      .final .ring { position:absolute; border-radius:50%; border:28px solid rgba(255,255,255,.12); pointer-events:none; }
+      .final .r1 { width:340px; height:340px; right:-140px; bottom:-120px; animation:float 9s ease-in-out infinite; }
+      .final .r2 { width:160px; height:160px; right:60px; top:-70px; border-width:18px; animation:float 7s ease-in-out -2s infinite; }
+      @keyframes float { 50% { transform:translateY(-18px) rotate(8deg); } }
 
-      :focus-visible { outline:3px solid var(--flame); outline-offset:3px; border-radius:6px; }
-      @media (max-width: 900px) {
-        .hero .wrap, .chapter .wrap, #faq .wrap { grid-template-columns:minmax(0,1fr); }
-        .chapter .visual, .chapter.flip .visual { order:2; }
-        .h2 br { display:none; }
-        #faq .side { position:static; }
-        .why { grid-template-columns:minmax(0,1fr); }
-        .steps-overview { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:40px; }
-        .steps-overview::before { display:none; }
-        .bento { grid-template-columns:minmax(0,1fr); }
-        .bento > * { grid-column:auto !important; }
-        .rail a span { display:none; }
-        .rail a { justify-content:center; }
+      /* Wider screens */
+      @media (min-width: 640px) {
+        .wrap { padding:0 32px; }
+        .cta-row { display:flex; align-items:center; gap:24px; }
+        .meta { text-align:left; }
+        .btn { display:inline-flex; }
+        .bento { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .t-b { grid-column:1/-1; }
       }
-      @media (max-width: 760px) { .rail { top:60px; } }
+      @media (min-width: 900px) {
+        .hero { padding:64px 0 96px; }
+        .hero .wrap { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:48px; }
+        .hero::after { right:-200px; top:10%; }
+        .phone-stage { padding-top:0; }
+        .phone-stage img { width:min(330px,100%); }
+        .note-hero { left:-120px; top:10%; }
+        .problem { padding:40px 0 104px; }
+        .why { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:72px; align-items:center; }
+        .figs { margin-bottom:0; }
+        .figs .n { font-size:clamp(52px,5.4vw,80px); }
+        .how > .inner { padding:96px 0 104px; }
+        .steps-overview { grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; margin-top:56px; }
+        .steps-overview::before { left:28px; right:28px; top:27px; bottom:auto; width:auto; height:0; border-left:0; border-top:3px dashed rgba(229,112,32,.45); transform-origin:left; transform:scaleX(var(--draw,1)); }
+        .steps-overview a { grid-template-columns:1fr; gap:14px; }
+        .rail a { flex-direction:row; gap:10px; font-size:14px; min-height:54px; }
+        .chapter, .c2 > .inner, .c3 > .inner, .c4 > .inner { padding:104px 0 112px; }
+        .c2, .c3, .c4 { padding:0; }
+        .chapter .wrap { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:80px; align-items:center; }
+        .chapter.flip .visual { order:-1; }
+        .shot, .shot-slot { width:min(320px,100%); }
+        .more > .inner { padding:104px 0 112px; }
+        .bento { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+        .t-b { grid-column:auto; }
+        .tile { min-height:290px; padding:32px; }
+        .tile:hover { transform:translateY(-6px) rotate(-1deg); box-shadow:0 22px 40px rgba(61,46,31,.16); }
+        .maker .card { padding:48px 56px; }
+        #faq .wrap { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:80px; align-items:start; }
+        #faq .side { position:sticky; top:calc(var(--navh) + 32px); }
+        .final > .inner { padding:120px 0 136px; }
+        .final .r1 { width:560px; height:560px; right:-160px; bottom:-220px; border-width:56px; }
+        .reasons li { font-size:19px; }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .btn:hover, .shot:hover, .tile:hover, .steps-overview a:hover .num { transform:none; }
+        *, *::before, *::after { animation:none !important; transition:none !important; }
+        .js [data-reveal], .js .hero h1 .w, .js .hero .sub, .js .hero .lede, .js .cta-row, .js .hero .kicker, .js .phone-stage img, .js .note-hero, .js .tags li, .js .swap span { opacity:1 !important; transform:none !important; }
+        .js .u path { stroke-dashoffset:0; }
+        .js .swap s::after { transform:scaleX(1) rotate(-4deg); }
+        .js .steps-overview:not(.in) { --draw:1; }
+        .js .steps-overview:not(.in) .num { transform:none; }
+        .phone-stage img { transform:rotate(3deg) !important; }
       }
     </style>
 </head>
@@ -476,11 +545,11 @@
 {% include nav.html %}
 
 <!-- Hero -->
-<section id="top" class="hero">
+<section id="top" class="hero grain">
   <div class="wrap">
     <div>
-      <p class="kicker" style="color:var(--flame)">Guitar practice app for beginners</p>
-      <h1 class="disp"><span>Play the</span><span>songs you</span><span>love.</span></h1>
+      <p class="kicker">Guitar practice app for beginners</p>
+      <h1><span class="w" style="--i:0">Play</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">songs</span> <span class="w" style="--i:3">you</span> <span class="w u" style="--i:4">love.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 15C70 6 140 3 200 9s80 12 94 2"/></svg></span></h1>
       <p class="sub">Even if you&rsquo;re just starting&nbsp;guitar.</p>
       <p class="lede">Add a song you love. Type in its chords, or let Fret Not Pro find chords at your skill level. Practice it, and it stays in your songbook, ready to&nbsp;play.</p>
       <div class="cta-row">
@@ -489,23 +558,23 @@
       </div>
     </div>
     <div class="phone-stage">
+      <p class="note-hero hand" aria-hidden="true">the one you keep forgetting<svg viewBox="0 0 70 44" aria-hidden="true"><path d="M4 6c18 2 40 10 52 30"/><path d="M46 30l10 7 4-12"/></svg></p>
       <img src="images/2_0/song_list_open.png" alt="The Fret Not song list with a song opened to show its chord shapes">
     </div>
   </div>
 </section>
 
-
-<!-- Problem -->
-<section class="problem">
-  <div class="wrap fade-in-up">
-    <p class="kicker">Why Fret Not exists</p>
+<!-- Why -->
+<section class="problem grain">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Why Fret Not exists</p>
     <div class="why">
-      <div class="figs">
-        <div><div class="n">1 in 10</div><p>people who start guitar are still playing a year later.</p></div>
-        <div><div class="n">90 days</div><p>is when most of the others give up.</p></div>
+      <div class="figs" data-reveal data-count>
+        <div><div class="n"><span data-to="1">1</span> in <span data-to="10">10</span></div><p>people who start guitar are still playing a year later.</p></div>
+        <div><div class="n"><span data-to="90">90</span> days</div><p>is when most of the others give up.</p></div>
         <p class="src">Source: <a href="https://www.musicradar.com/news/90-of-beginner-guitar-players-give-up-within-a-year-says-fender" target="_blank" rel="noopener noreferrer">Fender research on new guitar players, 2019</a></p>
       </div>
-      <div>
+      <div data-reveal style="--i:1">
         <h2 class="h2">The songs you love keep you&nbsp;playing.</h2>
         <p class="lede">The chords are scattered across YouTube and chord sites, at every level, and few versions fit a beginner. Fret Not puts everything for each song in one&nbsp;place.</p>
       </div>
@@ -513,18 +582,21 @@
   </div>
 </section>
 
-<!-- How it works: overview of the four steps -->
-<section id="how" class="how">
-  <div class="wrap">
-    <p class="kicker" style="color:var(--flame)">How it works</p>
-    <h2 class="h2">From a song you love <br>to a song you can&nbsp;play.</h2>
-    <p class="lede">Every step happens in one app, from finding the song to playing it for&nbsp;friends.</p>
-    <ol class="steps-overview">
-      <li><a href="#step-1"><span class="num">1</span><b>Find a song you love</b><span>Search Spotify, type it in, or import a playlist.</span></a></li>
-      <li><a href="#step-2"><span class="num">2</span><b>Add the chords</b><span>Type them in for free, or let Fret Not Pro find chords at your skill level, with the right&nbsp;capo.</span></a></li>
-      <li><a href="#step-3"><span class="num">3</span><b>Practice it</b><span>See where your fingers go, how to strum, and play along with the&nbsp;record.</span></a></li>
-      <li><a href="#step-4"><span class="num">4</span><b>Build your songbook</b><span>Every song you learn stays saved and ready to&nbsp;play.</span></a></li>
-    </ol>
+<!-- How it works -->
+<section id="how" class="how edge">
+  <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+  <div class="inner grain">
+    <div class="wrap">
+      <p class="kicker" data-reveal>How it works</p>
+      <h2 class="h2" data-reveal style="--i:1">From a song you love to a song you can&nbsp;play.</h2>
+      <p class="lede" data-reveal style="--i:2">Every step happens in one app, from finding the song to playing it for&nbsp;friends.</p>
+      <ol class="steps-overview" data-reveal style="--i:3">
+        <li><a href="#step-1"><span class="num">1</span><span class="txt"><b>Find a song you love</b><span>Search Spotify, type it in, or import a playlist.</span></span></a></li>
+        <li><a href="#step-2"><span class="num">2</span><span class="txt"><b>Add the chords</b><span>Type them in for free, or let Fret Not Pro find chords at your skill level, with the right&nbsp;capo.</span></span></a></li>
+        <li><a href="#step-3"><span class="num">3</span><span class="txt"><b>Practice it</b><span>See where your fingers go, how to strum, and play along with the&nbsp;record.</span></span></a></li>
+        <li><a href="#step-4"><span class="num">4</span><span class="txt"><b>Build your songbook</b><span>Every song you learn stays saved and ready to&nbsp;play.</span></span></a></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -534,21 +606,21 @@
       <li><a href="#step-1"><em>1</em><span>Find a song</span></a></li>
       <li><a href="#step-2"><em>2</em><span>Add chords</span></a></li>
       <li><a href="#step-3"><em>3</em><span>Practice it</span></a></li>
-      <li><a href="#step-4"><em>4</em><span>Your songbook</span></a></li>
+      <li><a href="#step-4"><em>4</em><span>Songbook</span></a></li>
     </ol>
+    <div class="bar" aria-hidden="true"><span></span></div>
   </nav>
 
   <!-- Step 1 -->
-  <section id="step-1" class="chapter c1" data-step="1">
-    <div class="bignum" aria-hidden="true">1</div>
+  <section id="step-1" class="chapter c1 grain" data-step="1">
     <div class="wrap">
-      <div class="fade-in-up">
+      <div data-reveal>
         <div class="step-tag"><em>1</em>Step one</div>
-        <h2 class="h2">Find a song you&nbsp;love.</h2>
+        <h2 class="h2">Find the song stuck in your&nbsp;head.</h2>
         <p class="lede">Search Spotify and the song comes in with its album art, or type it in yourself. You can also import a whole Spotify playlist, and every song lands in your&nbsp;songbook.</p>
         <ul class="tags"><li>Spotify search</li><li>Playlist import</li><li>Type it in</li></ul>
       </div>
-      <div class="visual">
+      <div class="visual" data-reveal style="--i:1">
         <!-- TODO: replace this placeholder with the Spotify search screenshot, e.g.
              <img src="images/2_0/find_song.png" alt="Searching Spotify for a song in Fret Not" class="shot" loading="lazy"> -->
         <div class="shot-slot">Spotify search screenshot goes here</div>
@@ -557,40 +629,43 @@
   </section>
 
   <!-- Step 2 -->
-  <section id="step-2" class="chapter c2 flip" data-step="2">
-    <div class="bignum" aria-hidden="true">2</div>
-    <div class="wrap">
-      <div class="fade-in-up">
-        <div class="step-tag"><em>2</em>Step two</div>
-        <h2 class="h2">Add the chords. Or let Pro find easy&nbsp;ones.</h2>
-        <div class="paths">
-          <div class="path">
-            <p class="path-tag">Free</p>
-            <h3>Type them in</h3>
-            <p>Type in the chords you have, and each one gets a finger-by-finger&nbsp;diagram.</p>
-          </div>
-          <div class="path pro">
-            <p class="path-tag">Fret Not Pro</p>
-            <h3>Get chords at your skill level</h3>
-            <p>Pro looks up the chords and matches them to your skill level. It picks the capo that keeps even a hard song in open shapes you can&nbsp;play.</p>
-            <div class="swap" aria-label="Jolene: C sharp minor, E, B becomes A minor, C, G at capo 4"><s>C#m &middot; E &middot; B</s><span>Am &middot; C &middot; G, capo 4</span></div>
-            <p class="fine">That&rsquo;s Jolene. Pro costs $3.99 a month or $29.99 a year, and everything else stays free. <a href="#faq">More about Pro</a></p>
+  <section id="step-2" class="chapter c2 flip edge" data-step="2">
+    <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+    <div class="inner grain">
+      <div class="wrap">
+        <div data-reveal>
+          <div class="step-tag"><em>2</em>Step two</div>
+          <h2 class="h2">Add the chords. Or let Pro find easy&nbsp;ones.</h2>
+          <div class="paths">
+            <div class="path">
+              <p class="path-tag">Free</p>
+              <h3>Type them in</h3>
+              <p>Type in the chords you have, and each one gets a finger-by-finger&nbsp;diagram.</p>
+            </div>
+            <div class="path pro">
+              <p class="path-tag">Fret Not Pro</p>
+              <h3>Get chords at your skill level</h3>
+              <p>Pro looks up the chords and matches them to your skill level. It picks the capo that keeps even a hard song in open shapes you can&nbsp;play.</p>
+              <div class="swap" aria-label="Jolene: C sharp minor, E, B becomes A minor, C, G at capo 4"><s>C#m &middot; E &middot; B</s><span>Am &middot; C &middot; G, capo 4</span></div>
+              <p class="note-swap hand" aria-hidden="true">same song, easier shapes</p>
+              <p class="fine">That&rsquo;s Jolene. Pro costs $3.99 a month or $29.99 a year, and everything else stays free. <a href="#faq">More about Pro</a></p>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="visual">
-        <!-- Fret Not Pro demo: animated "manual to Pro" chord entry. Styles in styles.css, init in animations.js (scoped under .fretnot-demo). -->
-        <div class="fretnot-demo" aria-label="Fret Not Pro picks the chords for Jolene to match your skill level, from easy open chords at capo 4 to full barre chords">
-          <div class="fnd-card">
-            <div class="fnd-caption">
-              <span class="fnd-cap-icon"></span>
-              <span class="fnd-cap-text"></span>
-              <span class="fnd-cap-spacer"></span>
-              <span class="fnd-badge"></span>
-            </div>
-            <div class="fnd-stage">
-              <div class="fnd-layer" data-layer="a"></div>
-              <div class="fnd-layer" data-layer="b"></div>
+        <div class="visual" data-reveal style="--i:1">
+          <!-- Fret Not Pro demo: animated "manual to Pro" chord entry. Styles in styles.css, init in animations.js (scoped under .fretnot-demo). -->
+          <div class="fretnot-demo" aria-label="Fret Not Pro picks the chords for Jolene to match your skill level, from easy open chords at capo 4 to full barre chords">
+            <div class="fnd-card">
+              <div class="fnd-caption">
+                <span class="fnd-cap-icon"></span>
+                <span class="fnd-cap-text"></span>
+                <span class="fnd-cap-spacer"></span>
+                <span class="fnd-badge"></span>
+              </div>
+              <div class="fnd-stage">
+                <div class="fnd-layer" data-layer="a"></div>
+                <div class="fnd-layer" data-layer="b"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -599,64 +674,74 @@
   </section>
 
   <!-- Step 3 -->
-  <section id="step-3" class="chapter c3" data-step="3">
-    <div class="bignum" aria-hidden="true">3</div>
-    <div class="wrap">
-      <div class="fade-in-up">
-        <div class="step-tag"><em>3</em>Step three</div>
-        <h2 class="h2">Practice it in one&nbsp;place.</h2>
-        <p class="lede">Every chord shows where each finger goes. The strumming pattern, capo, and tuning sit beside the chords. Play the record from Spotify and strum along, with your own note about the part that trips you&nbsp;up.</p>
-        <ul class="tags"><li>Finger-by-finger diagrams</li><li>Strumming</li><li>Capo</li><li>Tuner for every tuning</li><li>Spotify play-along</li><li>Your notes</li><li>YouTube tutorial link</li></ul>
+  <section id="step-3" class="chapter c3 edge" data-step="3">
+    <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+    <div class="inner">
+      <div class="wrap">
+        <div data-reveal>
+          <div class="step-tag"><em>3</em>Step three</div>
+          <h2 class="h2">Practice it, all on one&nbsp;screen.</h2>
+          <p class="lede">Every chord shows where each finger goes. The strumming pattern, capo, and tuning sit beside the chords. Play the record from Spotify and strum along, with your own note about the part that trips you&nbsp;up.</p>
+          <ul class="tags"><li>Finger-by-finger diagrams</li><li>Strumming</li><li>Capo</li><li>Tuner for every tuning</li><li>Spotify play-along</li><li>Your notes</li><li>YouTube tutorial link</li></ul>
+        </div>
+        <div class="visual" data-reveal style="--i:1"><img src="images/2_0/song_details_chords.png" alt="A song in Fret Not showing its chords, capo position and strumming pattern" class="shot"></div>
       </div>
-      <div class="visual"><img src="images/2_0/song_details_chords.png" alt="A song in Fret Not showing its chords, capo position and strumming pattern" class="shot" ></div>
     </div>
   </section>
 
   <!-- Step 4 -->
-  <section id="step-4" class="chapter c4 flip" data-step="4">
-    <div class="bignum" aria-hidden="true">4</div>
-    <div class="wrap">
-      <div class="fade-in-up">
-        <div class="step-tag"><em>4</em>Step four</div>
-        <h2 class="h2">Build a songbook you can&nbsp;play.</h2>
-        <p class="lede">Keep track of every song you&rsquo;re learning. Each one stays saved with its chords, capo, and strumming, so a month from now you open it and play, for yourself, for friends, or around a&nbsp;campfire.</p>
-        <ul class="tags"><li>Filter by chord</li><li>Filter by capo</li><li>Star your favorites</li><li>See chords from your songbook</li></ul>
+  <section id="step-4" class="chapter c4 flip edge" data-step="4">
+    <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+    <div class="inner grain">
+      <div class="wrap">
+        <div data-reveal>
+          <div class="step-tag"><em>4</em>Step four</div>
+          <h2 class="h2">Build a songbook you can&nbsp;play.</h2>
+          <p class="lede">Keep track of every song you&rsquo;re learning. Each one stays saved with its chords, capo, and strumming. A month from now, you open it and play: for yourself, for friends, or around a&nbsp;campfire.</p>
+          <ul class="tags"><li>Filter by chord</li><li>Filter by capo</li><li>Star your favorites</li><li>See chords from your songbook</li></ul>
+        </div>
+        <div class="visual" data-reveal style="--i:1"><img src="images/2_0/song_list.png" alt="The song list in Fret Not with filters and search" class="shot"></div>
       </div>
-      <div class="visual"><img src="images/2_0/song_list.png" alt="The song list in Fret Not with filters and search" class="shot" ></div>
     </div>
   </section>
 </div>
 
-<!-- More features -->
-<section id="features" class="more">
-  <div class="wrap">
-    <p class="kicker">Also in the app</p>
-    <h2 class="h2">More tools to practice&nbsp;with.</h2>
-    <div class="bento">
-      <div class="tile t-b"><div class="big">EADGBE</div><h3>Built-in guitar tuner</h3><p>Tune string by string in standard tuning or alternates like Drop D and Open G. It listens on your device and doesn&rsquo;t&nbsp;record.</p></div>
-      <div class="tile t-a"><h3>Chord identifier</h3><p>Tap a shape onto the fretboard and Fret Not names the&nbsp;chord.</p></div>
-      <div class="tile t-c"><h3>Guitar chord library</h3><p>Browse every chord, each with a diagram of where your fingers&nbsp;go.</p></div>
+<!-- More tools -->
+<section id="features" class="more edge">
+  <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+  <div class="inner grain">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Also in the app</p>
+      <h2 class="h2" data-reveal style="--i:1">More tools to practice&nbsp;with.</h2>
+      <p class="lede" data-reveal style="--i:2">Three more things you&rsquo;ll reach for while you&nbsp;practice.</p>
+      <div class="bento">
+        <div class="tile t-b" data-reveal><div class="big">EADGBE</div><h3>Built-in guitar tuner</h3><p>Tune string by string in standard tuning or alternates like Drop D and Open G. It listens on your device and doesn&rsquo;t&nbsp;record.</p></div>
+        <div class="tile t-a" data-reveal style="--i:1"><h3>Chord identifier</h3><p>Tap a shape onto the fretboard and Fret Not names the&nbsp;chord.</p></div>
+        <div class="tile t-c" data-reveal style="--i:2"><h3>Guitar chord library</h3><p>Browse every chord, each with a diagram of where your fingers&nbsp;go.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Who made it -->
-<section class="maker">
+<section class="maker grain">
   <div class="wrap">
-    <p class="kicker">Who made it</p>
-    <h2 class="h2">Built by a beginner, for&nbsp;beginners.</h2>
-    <p class="lede">Alexa Kaminsky is a product designer who started learning guitar and kept forgetting the songs from YouTube tutorials. Fret Not began as the app Alexa needed. <a href="/creation-story.html">Read how it started</a></p>
+    <div class="card" data-reveal>
+      <p class="kicker">Who made it</p>
+      <h2 class="h2">Built by a beginner, for&nbsp;beginners.</h2>
+      <p class="lede">Alexa Kaminsky is a product designer who started learning guitar and kept forgetting the songs from YouTube tutorials. Fret Not began as the app Alexa needed. It won&rsquo;t teach you technique. It&rsquo;s what you open between lessons, to play the songs you&rsquo;re&nbsp;learning. <a href="/creation-story.html">Read how it started</a></p>
+    </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq">
+<section id="faq" class="grain">
   <div class="wrap">
-    <div class="side">
+    <div class="side" data-reveal>
       <p class="kicker">FAQ</p>
       <h2 class="h2">Questions, answered.</h2>
     </div>
-    <div>
+    <div data-reveal style="--i:1">
     <details open>
       <summary><h3>What is Fret Not?</h3></summary>
       <div class="faq-a">Fret Not is a free guitar practice app for beginners on iPhone and iPad. You add the songs you want to play with their chords, capo, strumming, and tuning, then practice them and keep them in your songbook. Fret Not Pro can find chords at your skill level for you.</div>
@@ -741,20 +826,23 @@
   </div>
 </section>
 
-{% comment %} Social-proof section removed in the redesign; a single App Store review read thin (13 ratings at 4.9). Bring a reviews band back once there are more to show. {% endcomment %}
-
-<!-- Final CTA -->
-<section class="final">
-  <div class="ring" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <h2 class="disp">Play the songs you&nbsp;love.</h2>
-    <p class="lede">Pick the song you&rsquo;ve wanted to play for months. Add it today, and it&rsquo;s ready at your next&nbsp;practice.</p>
-    <ul class="reasons">
+<!-- Final call to action -->
+<section class="final edge">
+  <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+  <div class="inner grain">
+    <div class="ring r1" aria-hidden="true"></div>
+    <div class="ring r2" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <h2 class="disp" data-reveal>Play the songs you&nbsp;love.</h2>
+      <p class="lede" data-reveal style="--i:1">Pick the song you&rsquo;ve wanted to play for months. Add it today, and it&rsquo;s ready at your next&nbsp;practice.</p>
+      <ul class="reasons" data-reveal style="--i:2">
       <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free to download, with no account and no ads.</li>
       <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Chords, capo, strumming, and tuning for every song, in one place.</li>
       <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fret Not Pro finds chords at your skill level, from $3.99 a month.</li>
-    </ul>
-    <a href="https://apps.apple.com/app/id6756530936" target="_blank" rel="noopener noreferrer" class="btn btn-w"><svg width="19" height="23" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M14.5 12.3c0-2.8 2.3-4.1 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.6-1C3 5.9 1 7.3 0 9.5c-2 3.5-.5 8.6 1.4 11.4.9 1.4 2 2.9 3.5 2.9 1.4-.1 2-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.5-3.2 1.5-3.3-.1 0-2.9-1.1-3.1-4.4zM12 3.5c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z"></path></svg> Download on the App Store</a>
+      </ul>
+      <a href="https://apps.apple.com/app/id6756530936" target="_blank" rel="noopener noreferrer" class="btn btn-w" data-reveal style="--i:3"><svg width="19" height="23" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M14.5 12.3c0-2.8 2.3-4.1 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.6-1C3 5.9 1 7.3 0 9.5c-2 3.5-.5 8.6 1.4 11.4.9 1.4 2 2.9 3.5 2.9 1.4-.1 2-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.5-3.2 1.5-3.3-.1 0-2.9-1.1-3.1-4.4zM12 3.5c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z"></path></svg> Download on the App Store</a>
+      <p class="hand" data-reveal style="--i:4">Fret not. Your songs are saved.</p>
+    </div>
   </div>
 </section>
 
@@ -765,11 +853,47 @@
 <script src="animations.js"></script>
 <script>
 {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) reveals.forEach(el => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.hasAttribute('data-count')) countUp(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  // Count the stats up from zero
+  function countUp(box) {
+    box.querySelectorAll('[data-to]').forEach(el => {
+      const to = +el.dataset.to, t0 = performance.now(), dur = 1200;
+      const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // Step rail: active step and scroll progress
+  const steps = document.getElementById('steps');
   const links = [...document.querySelectorAll('.rail a')];
   const chapters = [...document.querySelectorAll('.chapter[data-step]')];
+  const bar = document.querySelector('.rail .bar');
   const mark = n => links.forEach((a, i) => { a.classList.toggle('on', i + 1 === n); a.classList.toggle('done', i + 1 < n); });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(+e.target.dataset.step); }), { rootMargin: '-45% 0px -50% 0px' });
-  chapters.forEach(c => io.observe(c));
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(+e.target.dataset.step); }), { rootMargin: '-45% 0px -50% 0px' });
+  chapters.forEach(c => io2.observe(c));
+
+  // Scroll-linked progress and a gentle parallax on the screenshots
+  const shots = [...document.querySelectorAll('.shot')];
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const vh = innerHeight, r = steps.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * .5 - r.top) / r.height));
+    bar.style.setProperty('--p', p.toFixed(4));
+    if (!reduce) shots.forEach(s => { const b = s.getBoundingClientRect(); if (b.bottom > 0 && b.top < vh) s.style.setProperty('--py', ((b.top + b.height / 2 - vh / 2) * -0.06).toFixed(1) + 'px'); });
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
 }
 </script>
 
