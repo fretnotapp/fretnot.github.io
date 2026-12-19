@@ -255,47 +255,189 @@
     }
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style>
+      :root { --ink:#2B1F14; --brown:#3D2E1F; --night:#1E150D; --orange:#E57020; --flame:#F38C03; --deep:#B35A00; --paper:#F6F0E8; --cream:#FBF8F4; --mute:#6D5A4A; }
       html { scroll-behavior:smooth; }
-      body { margin:0; background:#FAF7F5; font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:#3D2E1F; -webkit-font-smoothing:antialiased; text-wrap:pretty; }
-      a { color:#E57020; text-decoration:none; }
-      a:hover { color:#B35A00; }
+      body { margin:0; background:var(--cream); color:var(--ink); font-family:"Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-stretch:100%; -webkit-font-smoothing:antialiased; text-wrap:pretty; overflow-x:clip; }
+      a { color:var(--orange); text-decoration:none; }
       img { max-width:100%; }
+      .wrap { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,40px); }
+      .disp { font-stretch:78%; font-weight:900; letter-spacing:-0.02em; line-height:0.92; text-transform:uppercase; margin:0; }
+      .h2 { font-stretch:88%; font-weight:850; letter-spacing:-0.025em; line-height:0.98; font-size:clamp(40px,6.2vw,84px); margin:0; }
+      .lede { font-size:clamp(18px,1.6vw,21px); line-height:1.55; max-width:34em; margin:24px 0 0; }
+      .kicker { font-stretch:100%; font-weight:700; font-size:14px; letter-spacing:0.02em; color:var(--orange); margin:0 0 18px; display:flex; align-items:center; gap:10px; }
+      .kicker::before { content:""; width:28px; height:2px; background:currentColor; }
+      .btn { display:inline-flex; align-items:center; gap:11px; font-weight:800; font-size:17px; padding:18px 34px; border-radius:999px; transition:transform .2s cubic-bezier(.3,.7,.4,1), background .2s, box-shadow .2s; }
+      .btn:hover { transform:translateY(-3px) rotate(-1deg); }
+      .btn-o { background:var(--orange); color:#fff; box-shadow:0 14px 34px rgba(229,112,32,.35); }
+      .btn-o:hover { background:var(--flame); color:#fff; }
+      .btn-w { background:#fff; color:var(--deep); box-shadow:0 14px 34px rgba(0,0,0,.2); }
+      .btn-w:hover { color:var(--ink); }
 
-      .btn-hero { transition:all .25s cubic-bezier(.4,0,.2,1); }
-      .btn-hero:hover { background:#B35A00; color:#fff; transform:translateY(-4px); }
-      .btn-white { transition:all .25s cubic-bezier(.4,0,.2,1); }
-      .btn-white:hover { color:#B35A00; transform:translateY(-3px); box-shadow:0 14px 32px rgba(0,0,0,0.24); }
-      .img-lift { transition:transform .3s cubic-bezier(.4,0,.2,1); }
-      .img-lift:hover { transform:scale(1.02); }
-      .card-lift { transition:all .3s cubic-bezier(.4,0,.2,1); }
-      .card-lift:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+      /* Hero */
+      .hero { position:relative; background:var(--night); color:#fff; overflow:hidden; }
+      .hero::before { content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+        background:
+          repeating-linear-gradient(90deg, transparent 0 calc(16.6% - 2px), rgba(255,255,255,.06) calc(16.6% - 2px) 16.6%),
+          repeating-linear-gradient(180deg, transparent 0 58px, rgba(243,140,3,.10) 58px 59px); }
+      .hero .wrap { position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(24px,4vw,56px); align-items:center; padding-top:clamp(56px,8vw,110px); padding-bottom:clamp(56px,8vw,110px); }
+      .hero h1 { font-size:clamp(60px,9.4vw,126px); }
+      .hero h1 span { display:block; }
+      .hero .sub { margin:22px 0 0; font-stretch:90%; font-weight:800; font-size:clamp(24px,3vw,36px); letter-spacing:-0.015em; line-height:1.1; color:var(--flame); }
+      .hero .lede { color:rgba(255,255,255,.78); max-width:30em; }
+      .hero .cta-row { display:flex; gap:18px 24px; align-items:center; flex-wrap:wrap; margin-top:36px; }
+      .hero .meta { font-size:15px; color:rgba(255,255,255,.65); line-height:1.5; }
+      .hero .meta b { color:var(--flame); letter-spacing:2px; font-weight:400; }
+      .phone-stage { position:relative; display:flex; justify-content:center; }
+      .phone-stage img { width:min(330px,70vw); transform:rotate(4deg); filter:drop-shadow(0 40px 60px rgba(0,0,0,.55)); }
+      .chip-float { position:absolute; left:max(-24px,-4vw); bottom:14%; background:var(--orange); color:#fff; border-radius:18px; padding:14px 18px; transform:rotate(-6deg); box-shadow:0 20px 40px rgba(0,0,0,.4); line-height:1.15; }
+      .chip-float small { display:block; font-size:12px; font-weight:700; opacity:.85; }
+      .chip-float strong { display:block; font-stretch:80%; font-weight:900; font-size:30px; letter-spacing:-0.01em; }
+      .chip-float s { display:block; font-size:13px; opacity:.75; }
 
-      /* FAQ accordions (native <details>; question is an <h3>, answers stay in the DOM for SEO/AEO) */
-      #faq details { background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-      #faq summary { list-style:none; cursor:pointer; padding:22px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+      /* Song marquee */
+      .marquee { background:var(--orange); color:var(--night); overflow:hidden; border-block:3px solid var(--night); }
+      .marquee-track { display:flex; width:max-content; animation:mq 48s linear infinite; padding:18px 0; }
+      .marquee span { font-stretch:75%; font-weight:900; text-transform:uppercase; font-size:clamp(28px,4vw,48px); letter-spacing:-0.01em; white-space:nowrap; padding:0 26px; }
+      .marquee i { width:14px; height:14px; border-radius:50%; background:var(--night); align-self:center; flex:none; }
+      @keyframes mq { to { transform:translateX(-50%); } }
+
+      /* Problem */
+      .problem { padding:clamp(80px,11vw,150px) 0 clamp(64px,8vw,110px); }
+      .chain { list-style:none; margin:clamp(40px,5vw,64px) 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; counter-reset:c; }
+      .chain li { position:relative; padding:26px 22px 0 0; border-top:3px solid var(--ink); }
+      .chain li::before { counter-increment:c; content:counter(c); position:absolute; top:-16px; left:0; width:28px; height:28px; border-radius:50%; background:var(--cream); border:3px solid var(--ink); font-size:13px; font-weight:800; display:grid; place-items:center; }
+      .chain b { display:block; font-stretch:85%; font-weight:850; font-size:clamp(20px,2vw,26px); line-height:1.05; letter-spacing:-0.01em; margin-top:8px; }
+      .chain p { margin:10px 0 0; font-size:16px; line-height:1.5; color:var(--mute); }
+      .chain li:last-child { border-top-style:dashed; border-top-color:var(--orange); }
+      .chain li:last-child::before { background:var(--orange); border-color:var(--orange); color:#fff; content:"\2715"; }
+      .chain li:last-child b { color:var(--orange); }
+      .stakes { margin-top:clamp(64px,8vw,110px); background:var(--ink); color:#fff; border-radius:28px; padding:clamp(28px,4.5vw,64px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,4vw,56px); align-items:end; }
+      .stakes .n { font-stretch:66%; font-weight:900; white-space:nowrap; font-size:clamp(64px,8.4vw,120px); line-height:.85; color:var(--flame); letter-spacing:-0.03em; }
+      .stakes .n + p { margin:14px 0 0; font-size:17px; line-height:1.45; color:rgba(255,255,255,.82); }
+      .stakes .verdict { font-stretch:90%; font-weight:800; font-size:clamp(24px,2.6vw,34px); line-height:1.1; letter-spacing:-0.015em; margin:0; }
+      .stakes .verdict em { font-style:normal; color:var(--flame); }
+      .stakes .src { grid-column:1/-1; font-size:13px; color:rgba(255,255,255,.5); margin:0; }
+      .stakes .src a { color:rgba(255,255,255,.75); text-decoration:underline; }
+
+      /* How it works: overview + rail */
+      .how { background:var(--night); color:#fff; padding:clamp(80px,10vw,140px) 0 clamp(56px,7vw,90px); }
+      .how .lede { color:rgba(255,255,255,.72); }
+      .steps-overview { list-style:none; margin:clamp(48px,6vw,80px) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:relative; }
+      .steps-overview::before { content:""; position:absolute; left:0; right:0; top:clamp(46px,6vw,78px); height:2px; background:linear-gradient(90deg,var(--flame),var(--orange) 50%,rgba(255,255,255,.25)); }
+      .steps-overview a { display:block; color:#fff; padding-right:24px; position:relative; }
+      .steps-overview .num { font-stretch:62%; font-weight:900; font-size:clamp(96px,12vw,160px); line-height:.8; color:transparent; -webkit-text-stroke:2px var(--flame); display:inline-block; background:var(--night); padding-right:14px; transition:color .25s, transform .25s; }
+      .steps-overview a:hover .num { color:var(--flame); transform:translateY(-6px); }
+      .steps-overview b { display:block; margin-top:20px; font-stretch:88%; font-weight:850; font-size:clamp(20px,2vw,26px); letter-spacing:-0.01em; }
+      .steps-overview span { display:block; margin-top:8px; font-size:15px; line-height:1.5; color:rgba(255,255,255,.65); }
+
+      .rail { position:sticky; top:60px; z-index:20; background:rgba(30,21,13,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.08); }
+      .rail ol { list-style:none; margin:0 auto; padding:0 clamp(18px,4vw,40px); max-width:1240px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .rail a { display:flex; align-items:center; gap:10px; padding:14px 0 12px; color:rgba(255,255,255,.45); font-size:14px; font-weight:700; border-bottom:3px solid rgba(255,255,255,.12); transition:color .25s, border-color .25s; }
+      .rail a em { font-style:normal; font-stretch:62%; font-weight:900; font-size:24px; line-height:1; }
+      .rail a.on { color:#fff; border-color:var(--flame); }
+      .rail a.done { color:rgba(255,255,255,.7); border-color:var(--orange); }
+
+      /* Step chapters */
+      .chapter { position:relative; padding:clamp(80px,10vw,140px) 0; overflow:hidden; scroll-margin-top:110px; }
+      .chapter .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(40px,6vw,96px); align-items:center; }
+      .chapter.flip .visual { order:-1; }
+      .chapter .bignum { position:absolute; top:clamp(10px,2vw,30px); right:clamp(-10px,1vw,30px); font-stretch:62%; font-weight:900; font-size:clamp(220px,34vw,460px); line-height:.8; color:currentColor; opacity:.06; pointer-events:none; user-select:none; }
+      .chapter.flip .bignum { right:auto; left:clamp(-10px,1vw,30px); }
+      .step-tag { display:inline-flex; align-items:center; gap:12px; font-weight:800; font-size:14px; margin-bottom:22px; }
+      .step-tag em { font-style:normal; font-stretch:62%; font-weight:900; font-size:22px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--orange); color:#fff; }
+      .chapter .h2 { font-size:clamp(40px,5.4vw,76px); }
+      .chapter .lede { color:var(--mute); }
+      .chapter .visual { display:flex; justify-content:center; position:relative; }
+      .shot { width:min(310px,72vw); filter:drop-shadow(0 36px 50px rgba(30,21,13,.28)); transition:transform .4s cubic-bezier(.3,.7,.4,1); }
+      .shot:hover { transform:translateY(-8px) rotate(-1.5deg); }
+      .tags { display:flex; flex-wrap:wrap; gap:10px; margin:30px 0 0; padding:0; list-style:none; }
+      .tags li { font-size:15px; font-weight:700; padding:9px 16px; border-radius:999px; border:2px solid currentColor; }
+      .fine { margin:22px 0 0; font-size:15px; line-height:1.6; }
+
+      .c1 { background:var(--cream); color:var(--ink); }
+      .c2 { background:var(--orange); color:#fff; }
+      .c2 .lede, .c2 .fine { color:rgba(255,255,255,.92); }
+      .c2 .fine a { color:#fff; text-decoration:underline; }
+      .c2 .step-tag em { background:#fff; color:var(--orange); }
+      .c2 .bignum { opacity:.14; }
+      .c3 { background:var(--night); color:#fff; }
+      .c3 .lede { color:rgba(255,255,255,.72); }
+      .c3 .tags li { border-color:rgba(255,255,255,.25); color:#fff; }
+      .c4 { background:var(--paper); color:var(--ink); }
+      .c4 .tags li { border-color:rgba(43,31,20,.2); }
+      .swap { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:30px; font-stretch:80%; font-weight:900; font-size:clamp(24px,2.6vw,34px); line-height:1; }
+      .swap s { opacity:.6; text-decoration-thickness:3px; }
+      .swap span { background:#fff; color:var(--orange); padding:10px 16px; border-radius:14px; }
+      .c2 .fretnot-demo { transform:rotate(-1.5deg); filter:drop-shadow(0 30px 50px rgba(90,40,0,.35)); }
+
+      /* Placeholder for the Spotify search screenshot (step 1) */
+      .shot-slot { width:min(310px,72vw); aspect-ratio:960/1962; border-radius:44px; border:3px dashed rgba(43,31,20,.25); background:repeating-linear-gradient(135deg, rgba(229,112,32,.06) 0 14px, transparent 14px 28px); display:grid; place-items:center; text-align:center; padding:24px; color:var(--mute); font-size:15px; font-weight:700; }
+      .note-chip { position:absolute; right:max(-10px,2vw); top:16%; background:var(--ink); color:#fff; border-radius:16px; padding:12px 16px; transform:rotate(5deg); font-size:14px; font-weight:700; line-height:1.3; box-shadow:0 18px 36px rgba(30,21,13,.3); }
+      .note-chip b { display:block; font-stretch:80%; font-weight:900; font-size:26px; color:var(--flame); }
+
+      /* Bento */
+      .more { padding:clamp(80px,10vw,140px) 0; }
+      .bento { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; margin-top:clamp(40px,5vw,64px); }
+      .tile { border-radius:24px; padding:clamp(24px,3vw,36px); min-height:220px; display:flex; flex-direction:column; justify-content:flex-end; transition:transform .3s cubic-bezier(.3,.7,.4,1); }
+      .tile:hover { transform:translateY(-4px); }
+      .tile h3 { margin:0; font-stretch:85%; font-weight:850; font-size:clamp(24px,2.4vw,32px); letter-spacing:-0.015em; line-height:1.02; }
+      .tile p { margin:12px 0 0; font-size:16px; line-height:1.55; }
+      .tile .big { font-stretch:62%; font-weight:900; font-size:clamp(64px,8vw,110px); line-height:.8; margin-bottom:auto; padding-bottom:20px; letter-spacing:-0.02em; }
+      .t-a { grid-column:span 3; background:var(--ink); color:#fff; } .t-a p { color:rgba(255,255,255,.72); } .t-a .big { color:var(--flame); }
+      .t-b { grid-column:span 3; background:var(--flame); color:var(--night); }
+      .t-c { grid-column:span 2; background:#fff; border:2px solid rgba(43,31,20,.08); } .t-c p, .t-d p, .t-e p { color:var(--mute); }
+      .t-d { grid-column:span 2; background:var(--paper); }
+      .t-e { grid-column:span 2; background:#fff; border:2px solid rgba(43,31,20,.08); }
+
+      /* FAQ */
+      #faq { padding:0 0 clamp(80px,10vw,140px); scroll-margin-top:80px; }
+      #faq .wrap { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(32px,6vw,96px); align-items:start; }
+      #faq .side { position:sticky; top:100px; }
+      #faq details { border-top:2px solid rgba(43,31,20,.12); }
+      #faq details:last-child { border-bottom:2px solid rgba(43,31,20,.12); }
+      #faq summary { list-style:none; cursor:pointer; padding:22px 0; display:flex; justify-content:space-between; align-items:center; gap:16px; }
       #faq summary::-webkit-details-marker { display:none; }
       #faq summary::marker { content:""; }
-      #faq summary h3 { margin:0; font-size:18px; font-weight:700; letter-spacing:-0.01em; color:#3D2E1F; }
-      #faq summary::after { content:"+"; display:inline-block; flex-shrink:0; font-size:24px; font-weight:400; color:#E57020; line-height:1; transition:transform .2s cubic-bezier(.4,0,.2,1); }
-      #faq details[open] summary::after { transform:rotate(45deg); }
-      #faq .faq-a { padding:0 28px 24px; font-size:16px; line-height:1.7; color:#6D5A4A; }
+      #faq summary h3 { margin:0; font-stretch:90%; font-size:clamp(18px,1.7vw,21px); font-weight:800; letter-spacing:-0.01em; }
+      #faq summary::after { content:"+"; flex-shrink:0; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--paper); font-size:22px; font-weight:600; color:var(--orange); transition:transform .25s cubic-bezier(.4,0,.2,1), background .25s, color .25s; }
+      #faq details[open] summary::after { transform:rotate(45deg); background:var(--orange); color:#fff; }
+      #faq summary:hover h3 { color:var(--orange); }
+      #faq .faq-a { padding:0 52px 24px 0; font-size:17px; line-height:1.65; color:var(--mute); }
 
-      /* Mobile: center section headings and marketing copy (lists, cards' rows,
-         the stats panel, and FAQ answers stay left for readability) */
-      @media (max-width: 700px) {
-        section h2 { text-align: center; }
-        .m-eyebrow { text-align: center; }
-        #top .fade-in-up { text-align: center; }
-        #top .fade-in-up > div[style*="flex"] { justify-content: center; }
-        #top .fade-in-up p,
-        .feature-split p,
-        .add-song-text p { text-align: center; margin-left: auto; margin-right: auto; }
-        #features .card-lift { text-align: center; }
-        .m-quote { text-align: center; border-left: none; padding-left: 0; }
-        .m-check { display: block !important; text-align: center; }
-        .m-check > svg { display: inline !important; vertical-align: -4px; margin: 0 6px 0 0 !important; }
+      /* Final CTA */
+      .final { background:var(--orange); color:#fff; padding:clamp(80px,11vw,150px) 0; position:relative; overflow:hidden; }
+      .final .disp { font-size:clamp(52px,8.4vw,120px); max-width:14ch; }
+      .final .lede { color:rgba(255,255,255,.92); }
+      .final .btn { margin-top:36px; }
+      .final .ring { position:absolute; right:-6vw; bottom:-8vw; width:min(46vw,560px); aspect-ratio:1; border-radius:50%; border:clamp(28px,5vw,64px) solid rgba(255,255,255,.12); box-shadow:inset 0 0 0 clamp(28px,5vw,64px) rgba(30,21,13,.08); }
+
+      :focus-visible { outline:3px solid var(--flame); outline-offset:3px; border-radius:6px; }
+      @media (max-width: 900px) {
+        .hero .wrap, .chapter .wrap, #faq .wrap { grid-template-columns:minmax(0,1fr); }
+        .chapter .visual, .chapter.flip .visual { order:2; }
+        .h2 br { display:none; }
+        #faq .side { position:static; }
+        .chain { grid-template-columns:minmax(0,1fr); gap:22px; }
+        .chain li { border-top:0; border-left:3px solid var(--ink); padding:0 0 0 26px; }
+        .chain li:last-child { border-left-style:dashed; border-left-color:var(--orange); }
+        .chain li::before { top:-2px; left:-16px; }
+        .stakes { grid-template-columns:minmax(0,1fr); }
+        .steps-overview { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:40px; }
+        .steps-overview::before { display:none; }
+        .bento { grid-template-columns:minmax(0,1fr); }
+        .bento > * { grid-column:auto !important; }
+        .rail a span { display:none; }
+        .rail a { justify-content:center; }
+      }
+      @media (max-width: 760px) { .rail { top:60px; } }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee-track { animation:none; }
+        .btn:hover, .shot:hover, .tile:hover, .steps-overview a:hover .num { transform:none; }
       }
     </style>
 </head>
@@ -306,204 +448,173 @@
 {% include nav.html %}
 
 <!-- Hero -->
-<section id="top" style="background:#3D2E1F; padding:clamp(56px,7vw,88px) 24px; overflow:hidden">
-  <div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:clamp(32px,5vw,56px); align-items:end">
-    <div class="fade-in-up" style="padding-bottom:clamp(56px,8vw,104px)">
-      <div style="display:inline-flex; padding:7px 14px; border-radius:999px; background:rgba(229,112,32,0.18); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#F38C03; margin-bottom:26px">For beginner guitarists</div>
-      <h1 style="margin:0; font-size:clamp(40px,6.2vw,64px); font-weight:800; letter-spacing:-0.03em; line-height:1.03; color:#fff">Play the songs you&nbsp;love.</h1>
-      <p style="margin:14px 0 0; font-size:clamp(22px,3vw,30px); font-weight:700; letter-spacing:-0.015em; line-height:1.2; color:#F38C03">Even if you&rsquo;re just starting&nbsp;guitar.</p>
-      <p style="font-size:clamp(17px,2.2vw,20px); color:rgba(255,255,255,0.78); line-height:1.65; max-width:520px; margin:22px 0 0">Add a song you love and get chords at your skill level, with the capo that keeps them easy. Practice it, save it, and build a songbook of music you can actually&nbsp;play.</p>
-      <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:38px">
-        <a href="https://apps.apple.com/app/id6756530936" target="_blank" rel="noopener noreferrer" class="btn-hero" style="font-size:17px; font-weight:700; color:#fff; background:#E57020; padding:17px 56px; border-radius:999px; box-shadow:0 12px 32px rgba(0,0,0,0.35); display:inline-flex; align-items:center; gap:11px">
-          <svg width="19" height="23" viewBox="0 0 20 24" fill="#fff" aria-hidden="true"><path d="M14.5 12.3c0-2.8 2.3-4.1 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.6-1C3 5.9 1 7.3 0 9.5c-2 3.5-.5 8.6 1.4 11.4.9 1.4 2 2.9 3.5 2.9 1.4-.1 2-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.5-3.2 1.5-3.3-.1 0-2.9-1.1-3.1-4.4zM12 3.5c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z"></path></svg>
-          Download free</a>
-      </div>
-      <div style="display:flex; align-items:center; gap:10px; margin-top:20px">
-        <span style="color:#F38C03; font-size:16px; letter-spacing:2px" aria-hidden="true">★★★★★</span>
-        <span style="font-size:15px; color:rgba(255,255,255,0.72)">4.9 on the App Store &middot; Free, with optional Pro</span>
-      </div>
-    </div>
-    <div style="display:flex; justify-content:center; align-items:flex-end">
-      <img src="images/2_0/song_list_open.png" alt="The Fret Not song list with a song opened to show its chord shapes" style="width:min(320px,72vw); display:block; filter:drop-shadow(0 30px 50px rgba(0,0,0,0.45))">
-    </div>
-  </div>
-</section>
-
-<!-- Pain points -->
-<section class="fade-in-up" style="max-width:1200px; margin:0 auto; padding:clamp(72px,10vw,120px) 24px 0">
-  <div class="m-eyebrow" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#E57020; margin-bottom:14px">Why Fret Not exists</div>
-  <h2 style="margin:0 0 22px; font-size:clamp(32px,4.6vw,46px); font-weight:800; letter-spacing:-0.02em; line-height:1.1; max-width:620px">You love a song. You just can&rsquo;t play it&nbsp;yet.</h2>
-  <div style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); overflow:hidden; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-    <div style="padding:clamp(24px,3vw,32px); display:flex; flex-direction:column; justify-content:center">
-      <div style="display:flex; gap:18px; align-items:flex-start; padding-bottom:16px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E57020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:3px" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <p style="margin:0; font-size:18px; line-height:1.5; color:#3D2E1F">You search for the chords and find five versions of the song. None of them tell you which one is easiest.</p>
-      </div>
-      <div style="display:flex; gap:18px; align-items:flex-start; padding:16px 0; border-top:0.5px solid rgba(0,0,0,0.08)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E57020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:3px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
-        <p style="margin:0; font-size:18px; line-height:1.5; color:#3D2E1F">The version you pick is full of barre chords like F and Bm that your fingers can&rsquo;t make&nbsp;yet.</p>
-      </div>
-      <div style="display:flex; gap:18px; align-items:flex-start; padding-top:16px; border-top:0.5px solid rgba(0,0,0,0.08)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E57020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:3px" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
-        <p style="margin:0; font-size:18px; line-height:1.5; color:#3D2E1F">The YouTube tutorial uses different chords from the chart, so you give up and move on to another&nbsp;song.</p>
-      </div>
-    </div>
-    <div style="background:#3D2E1F; padding:clamp(24px,3vw,32px); display:flex; flex-direction:column; justify-content:center; gap:clamp(20px,2.4vw,26px)">
-      <div>
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:#F38C03">You are not alone</div>
-        <div style="display:grid; gap:16px; margin-top:18px">
-          <div class="stat">
-            <span style="font-size:32px; font-weight:800; letter-spacing:-0.025em; color:#F38C03; line-height:1; white-space:nowrap">1 in 10</span>
-            <span style="font-size:16px; line-height:1.5; color:rgba(255,255,255,0.85)">who start learning guitar are still playing a year later</span>
-          </div>
-          <div class="stat">
-            <span style="font-size:32px; font-weight:800; letter-spacing:-0.025em; color:#F38C03; line-height:1; white-space:nowrap">90 days</span>
-            <span style="font-size:16px; line-height:1.5; color:rgba(255,255,255,0.85)">is when most of the other nine give up</span>
-          </div>
-        </div>
-        <div style="margin-top:14px; font-size:12.5px; line-height:1.5; letter-spacing:0.01em; color:rgba(255,255,255,0.5)">Source: <a href="https://www.musicradar.com/news/90-of-beginner-guitar-players-give-up-within-a-year-says-fender" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,0.75); text-decoration:underline">Fender research on new guitar players, 2019</a></div>
-      </div>
-      <p style="margin:0; padding-top:clamp(18px,2.2vw,24px); border-top:1px solid rgba(255,255,255,0.14); font-size:clamp(20px,2.4vw,25px); font-weight:600; line-height:1.32; letter-spacing:-0.01em; color:#fff">The songs you love are what carry you through those <span style="color:#F38C03; font-weight:700">90 days</span>. Fret Not makes them&nbsp;playable.</p>
-    </div>
-  </div>
-</section>
-
-<!-- How it works — intro to the walkthrough sections -->
-<section id="how" class="fade-in-up" style="max-width:1200px; margin:0 auto; padding:clamp(72px,10vw,120px) 24px 0; text-align:center">
-  <div style="max-width:640px; margin:0 auto">
-    <div class="m-eyebrow" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#E57020; margin-bottom:14px">How it works</div>
-    <h2 style="margin:0; font-size:clamp(32px,4.6vw,46px); font-weight:800; letter-spacing:-0.02em; line-height:1.1">From a song you love to a song you can&nbsp;play</h2>
-    <p style="margin:18px auto 0; font-size:18px; line-height:1.7; color:#6D5A4A; max-width:640px; text-wrap:balance">One app for the whole trip, instead of juggling a search engine, three chord sites, and a YouTube&nbsp;video.</p>
-  </div>
-  <ol class="journey" style="list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; text-align:left">
-    <li style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:28px">
-      <div style="font-size:14px; font-weight:800; color:#E57020">1</div>
-      <h3 style="margin:8px 0 8px; font-size:19px; font-weight:700; letter-spacing:-0.01em">Find a song you love</h3>
-      <p style="margin:0; font-size:16px; line-height:1.6; color:#6D5A4A">Search Spotify, type it in, or import a whole playlist at&nbsp;once.</p>
-    </li>
-    <li style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:28px">
-      <div style="font-size:14px; font-weight:800; color:#E57020">2</div>
-      <h3 style="margin:8px 0 8px; font-size:19px; font-weight:700; letter-spacing:-0.01em">Get chords you can play</h3>
-      <p style="margin:0; font-size:16px; line-height:1.6; color:#6D5A4A">Pro picks chords at your skill level and the capo that keeps them easy. Or type them in for&nbsp;free.</p>
-    </li>
-    <li style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:28px">
-      <div style="font-size:14px; font-weight:800; color:#E57020">3</div>
-      <h3 style="margin:8px 0 8px; font-size:19px; font-weight:700; letter-spacing:-0.01em">Practice it</h3>
-      <p style="margin:0; font-size:16px; line-height:1.6; color:#6D5A4A">Finger-by-finger diagrams, strumming, tuning, and the record on Spotify to play&nbsp;along.</p>
-    </li>
-    <li style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:28px">
-      <div style="font-size:14px; font-weight:800; color:#E57020">4</div>
-      <h3 style="margin:8px 0 8px; font-size:19px; font-weight:700; letter-spacing:-0.01em">Build your songbook</h3>
-      <p style="margin:0; font-size:16px; line-height:1.6; color:#6D5A4A">Every song you learn stays saved, ready for friends or a&nbsp;campfire.</p>
-    </li>
-  </ol>
-</section>
-
-<!-- Adding a song: header + description beside the animated manual→Pro demo -->
-<section id="add" class="fade-in-up" style="max-width:1200px; margin:0 auto; padding:clamp(40px,5vw,64px) 24px 0">
-  <div class="add-song-layout">
-    <div class="add-song-text">
-      <h2 style="margin:0; font-size:clamp(30px,4.4vw,44px); font-weight:800; letter-spacing:-0.02em; line-height:1.1">Get chords you can actually&nbsp;play</h2>
-      <p style="margin:20px 0 0; font-size:18px; line-height:1.7; color:#6D5A4A">Add a song from Spotify or type it in. <strong style="color:#3D2E1F">Fret Not Pro</strong> looks up its chords, matches them to your skill level, and picks the capo that keeps even a hard song in easy, open shapes. Jolene comes back at capo 4, not as C#m and B barre chords. Typing chords in yourself is always&nbsp;free.</p>
-      <p style="margin:16px 0 0; font-size:15px; line-height:1.6; color:#6D5A4A">Pro is $3.99 a month or $29.99 a year. Everything else in the app stays free. <a href="#faq">More about Pro</a></p>
-    </div>
-    <div class="add-song-visual">
-      <!-- Fret Not Pro demo — animated "manual → Pro" chord entry. Styles live in styles.css, init in animations.js (both scoped/self-initializing under .fretnot-demo). -->
-      <div class="fretnot-demo" aria-label="Fret Not Pro picks the chords for Jolene to match your skill level, from easy open chords at capo 4 to full barre chords">
-        <div class="fnd-card">
-          <div class="fnd-caption">
-            <span class="fnd-cap-icon"></span>
-            <span class="fnd-cap-text"></span>
-            <span class="fnd-cap-spacer"></span>
-            <span class="fnd-badge"></span>
-          </div>
-          <div class="fnd-stage">
-            <div class="fnd-layer" data-layer="a"></div>
-            <div class="fnd-layer" data-layer="b"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Everything for a song -->
-<section class="fade-in-up" style="max-width:1200px; margin:0 auto; padding:clamp(72px,10vw,120px) 24px 0">
-  <div class="feature-split">
-    <div class="feature-visual" style="display:flex; justify-content:center"><img src="images/2_0/song_details_chords.png" alt="A song in Fret Not showing its chords, capo position and strumming pattern" class="img-lift" style="width:min(300px,72vw); display:block; filter:drop-shadow(0 30px 50px rgba(61,46,31,0.16))" loading="lazy"></div>
+<section id="top" class="hero">
+  <div class="wrap">
     <div>
-      <h2 style="margin:0; font-size:clamp(30px,4.4vw,44px); font-weight:800; letter-spacing:-0.02em; line-height:1.1">Everything you need to practice it, in one&nbsp;spot</h2>
-      <p style="margin:18px 0 0; font-size:18px; line-height:1.7; color:#6D5A4A; max-width:460px">Chord shapes, strumming, capo, tuning, and a note about the bit that always trips you up. Play along to it with Spotify, and keep a link to the YouTube tutorial you learned it from. Open the song later and it&rsquo;s all still there, instead of hunting the chords down again.</p>
+      <h1 class="disp"><span>Play the</span><span>songs you</span><span>love.</span></h1>
+      <p class="sub">Even if you&rsquo;re just starting&nbsp;guitar.</p>
+      <p class="lede">Add a song you love and get chords at your skill level, with the capo that keeps them easy. Practice it, save it, and build a songbook of music you can actually&nbsp;play.</p>
+      <div class="cta-row">
+        <a href="https://apps.apple.com/app/id6756530936" target="_blank" rel="noopener noreferrer" class="btn btn-o"><svg width="19" height="23" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M14.5 12.3c0-2.8 2.3-4.1 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.6-1C3 5.9 1 7.3 0 9.5c-2 3.5-.5 8.6 1.4 11.4.9 1.4 2 2.9 3.5 2.9 1.4-.1 2-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.5-3.2 1.5-3.3-.1 0-2.9-1.1-3.1-4.4zM12 3.5c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z"></path></svg> Download free</a>
+        <div class="meta"><b aria-hidden="true">★★★★★</b> 4.9 on the App Store<br>Free, with optional Pro</div>
+      </div>
+    </div>
+    <div class="phone-stage">
+      <img src="images/2_0/song_list_open.png" alt="The Fret Not song list with a song opened to show its chord shapes">
+      <div class="chip-float" aria-hidden="true"><small>Jolene, beginner</small><strong>Am &middot; C &middot; G</strong><s>C#m &middot; E &middot; B</s></div>
     </div>
   </div>
 </section>
 
-<!-- Your song list -->
-<section id="songs" class="fade-in-up" style="max-width:1200px; margin:0 auto; padding:clamp(72px,10vw,120px) 24px 0">
-  <div class="feature-split">
-    <div>
-      <h2 style="margin:0; font-size:clamp(30px,4.4vw,44px); font-weight:800; letter-spacing:-0.02em; line-height:1.1">A songbook of music you can&nbsp;play</h2>
-      <p style="margin:18px 0 28px; font-size:18px; line-height:1.7; color:#6D5A4A; max-width:460px">Never forget a song again. Every song you learn stays saved with its chords, capo, and strumming, so a month from now you pull it up and play instead of learning it from scratch. Peek at the chords without leaving the&nbsp;list.</p>
-      <div style="display:grid; gap:14px; max-width:460px">
-        <div class="m-check" style="display:flex; gap:13px; align-items:flex-start">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E57020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:3px"><path d="M20 6 9 17l-5-5"></path></svg>
-          <span style="font-size:17px; line-height:1.6; color:#3D2E1F">Filter by chord, so you can practice the shapes you are working on</span>
-        </div>
-        <div class="m-check" style="display:flex; gap:13px; align-items:flex-start">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E57020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:3px"><path d="M20 6 9 17l-5-5"></path></svg>
-          <span style="font-size:17px; line-height:1.6; color:#3D2E1F">Filter by capo position, or sort by the date you added a song</span>
-        </div>
-        <div class="m-check" style="display:flex; gap:13px; align-items:flex-start">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E57020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:3px"><path d="M20 6 9 17l-5-5"></path></svg>
-          <span style="font-size:17px; line-height:1.6; color:#3D2E1F">Star the songs you play most so they stay at the top</span>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Jolene</span><i aria-hidden="true"></i><span>Riptide</span><i aria-hidden="true"></i><span>Wonderwall</span><i aria-hidden="true"></i><span>Stand By Me</span><i aria-hidden="true"></i><span>Perfect</span><i aria-hidden="true"></i><span>Let It Be</span><i aria-hidden="true"></i><span>Knockin&rsquo; on Heaven&rsquo;s Door</span><i aria-hidden="true"></i><span>Hallelujah</span><i aria-hidden="true"></i><span>Free Fallin&rsquo;</span><i aria-hidden="true"></i><span>Horse with No Name</span><i aria-hidden="true"></i><span>Brown Eyed Girl</span><i aria-hidden="true"></i><span>Leaving on a Jet Plane</span><i aria-hidden="true"></i><span>Jolene</span><i aria-hidden="true"></i><span>Riptide</span><i aria-hidden="true"></i><span>Wonderwall</span><i aria-hidden="true"></i><span>Stand By Me</span><i aria-hidden="true"></i><span>Perfect</span><i aria-hidden="true"></i><span>Let It Be</span><i aria-hidden="true"></i><span>Knockin&rsquo; on Heaven&rsquo;s Door</span><i aria-hidden="true"></i><span>Hallelujah</span><i aria-hidden="true"></i><span>Free Fallin&rsquo;</span><i aria-hidden="true"></i><span>Horse with No Name</span><i aria-hidden="true"></i><span>Brown Eyed Girl</span><i aria-hidden="true"></i><span>Leaving on a Jet Plane</span><i aria-hidden="true"></i></div></div>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="wrap fade-in-up">
+    <p class="kicker">Why Fret Not exists</p>
+    <h2 class="h2">You love a song.<br>You just can&rsquo;t play it&nbsp;yet.</h2>
+    <ol class="chain">
+      <li><b>You search the chords</b><p>And find five versions of the same song.</p></li>
+      <li><b>None say which is easiest</b><p>So you pick one and hope.</p></li>
+      <li><b>F and Bm show up</b><p>Barre chords your fingers can&rsquo;t make yet.</p></li>
+      <li><b>The tutorial disagrees</b><p>The YouTube video uses different chords from the chart.</p></li>
+      <li><b>You give up</b><p>And move on to another song.</p></li>
+    </ol>
+    <div class="stakes">
+      <div><div class="n">1 in 10</div><p>who start learning guitar are still playing a year later.</p></div>
+      <div><div class="n">90 days</div><p>is when most of the other nine give up.</p></div>
+      <p class="verdict">The songs you love are what carry you through those <em>90&nbsp;days</em>. Fret Not makes them playable.</p>
+      <p class="src">Source: <a href="https://www.musicradar.com/news/90-of-beginner-guitar-players-give-up-within-a-year-says-fender" target="_blank" rel="noopener noreferrer">Fender research on new guitar players, 2019</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- How it works: overview of the four steps -->
+<section id="how" class="how">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--flame)">How it works</p>
+    <h2 class="h2">From a song you love<br>to a song you can&nbsp;play.</h2>
+    <p class="lede">One app for the whole trip, instead of juggling a search engine, three chord sites, and a YouTube&nbsp;video.</p>
+    <ol class="steps-overview">
+      <li><a href="#step-1"><span class="num">1</span><b>Find a song you love</b><span>Search Spotify, type it in, or import a playlist.</span></a></li>
+      <li><a href="#step-2"><span class="num">2</span><b>Get chords you can play</b><span>Matched to your skill level, with the right capo.</span></a></li>
+      <li><a href="#step-3"><span class="num">3</span><b>Practice it</b><span>Diagrams, strumming, tuning, and the record to play along.</span></a></li>
+      <li><a href="#step-4"><span class="num">4</span><b>Build your songbook</b><span>Every song you learn, saved and ready.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<div id="steps">
+  <nav class="rail" aria-label="Steps">
+    <ol>
+      <li><a href="#step-1"><em>1</em><span>Find a song</span></a></li>
+      <li><a href="#step-2"><em>2</em><span>Get chords</span></a></li>
+      <li><a href="#step-3"><em>3</em><span>Practice it</span></a></li>
+      <li><a href="#step-4"><em>4</em><span>Your songbook</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- Step 1 -->
+  <section id="step-1" class="chapter c1" data-step="1">
+    <div class="bignum" aria-hidden="true">1</div>
+    <div class="wrap">
+      <div class="fade-in-up">
+        <div class="step-tag"><em>1</em>Step one</div>
+        <h2 class="h2">Find a song you&nbsp;love.</h2>
+        <p class="lede">Search Spotify and the song comes in with its album art. Or type it in yourself. Got a playlist you already love? Import the whole thing at once and every song lands in your&nbsp;list.</p>
+        <ul class="tags"><li>Spotify search</li><li>Playlist import</li><li>Type it in</li></ul>
+      </div>
+      <div class="visual">
+        <!-- TODO: replace this placeholder with the Spotify search screenshot, e.g.
+             <img src="images/2_0/find_song.png" alt="Searching Spotify for a song in Fret Not" class="shot" loading="lazy"> -->
+        <div class="shot-slot">Spotify search screenshot goes here</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section id="step-2" class="chapter c2 flip" data-step="2">
+    <div class="bignum" aria-hidden="true">2</div>
+    <div class="wrap">
+      <div class="fade-in-up">
+        <div class="step-tag"><em>2</em>Step two</div>
+        <h2 class="h2">Get chords you can actually&nbsp;play.</h2>
+        <p class="lede"><strong>Fret Not Pro</strong> looks up the chords, matches them to your skill level, and picks the capo that keeps even a hard song in easy, open&nbsp;shapes.</p>
+        <div class="swap" aria-label="Jolene: C sharp minor, E, B becomes A minor, C, G at capo 4"><s>C#m &middot; E &middot; B</s><span>Am &middot; C &middot; G, capo 4</span></div>
+        <p class="fine">That&rsquo;s Jolene. Typing chords in yourself is always free. Pro is $3.99 a month or $29.99 a year, and everything else stays free. <a href="#faq">More about Pro</a></p>
+      </div>
+      <div class="visual">
+        <!-- Fret Not Pro demo: animated "manual to Pro" chord entry. Styles in styles.css, init in animations.js (scoped under .fretnot-demo). -->
+        <div class="fretnot-demo" aria-label="Fret Not Pro picks the chords for Jolene to match your skill level, from easy open chords at capo 4 to full barre chords">
+          <div class="fnd-card">
+            <div class="fnd-caption">
+              <span class="fnd-cap-icon"></span>
+              <span class="fnd-cap-text"></span>
+              <span class="fnd-cap-spacer"></span>
+              <span class="fnd-badge"></span>
+            </div>
+            <div class="fnd-stage">
+              <div class="fnd-layer" data-layer="a"></div>
+              <div class="fnd-layer" data-layer="b"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="feature-visual" style="display:flex; justify-content:center"><img src="images/2_0/song_list.png" alt="The song list in Fret Not with filters and search" class="img-lift" style="width:min(300px,72vw); display:block; filter:drop-shadow(0 30px 50px rgba(61,46,31,0.16))" loading="lazy"></div>
-  </div>
-</section>
+  </section>
 
-<!-- Features grid -->
-<section id="features" class="fade-in-up" style="max-width:1200px; margin:0 auto; padding:clamp(72px,10vw,120px) 24px 0">
-  <div style="max-width:620px; margin-bottom:40px">
-    <div class="m-eyebrow" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#E57020; margin-bottom:14px">More features</div>
-    <h2 style="margin:0; font-size:clamp(32px,4.6vw,46px); font-weight:800; letter-spacing:-0.02em; line-height:1.1">The rest of what you&nbsp;get</h2>
-  </div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px">
-    <div class="card-lift" style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:32px">
-      <h3 style="margin:0 0 10px; font-size:21px; font-weight:700; letter-spacing:-0.01em">A reference for every chord</h3>
-      <p style="margin:0; font-size:16px; line-height:1.65; color:#6D5A4A">Browse the full chord library any time, not just the chords in your songs. Every one comes with a picture of where your fingers go.</p>
+  <!-- Step 3 -->
+  <section id="step-3" class="chapter c3" data-step="3">
+    <div class="bignum" aria-hidden="true">3</div>
+    <div class="wrap">
+      <div class="fade-in-up">
+        <div class="step-tag"><em>3</em>Step three</div>
+        <h2 class="h2">Practice it, all in one&nbsp;spot.</h2>
+        <p class="lede">Every chord shows where your fingers go, numbered finger by finger. Strumming, capo, and tuning sit right beside them. Play the record from Spotify and strum along, with a note about the bit that always trips you&nbsp;up.</p>
+        <ul class="tags"><li>Finger-by-finger diagrams</li><li>Strumming</li><li>Capo</li><li>Tuning-aware tuner</li><li>Spotify play-along</li><li>Your notes</li><li>YouTube tutorial link</li></ul>
+      </div>
+      <div class="visual"><img src="images/2_0/song_details_chords.png" alt="A song in Fret Not showing its chords, capo position and strumming pattern" class="shot" ></div>
     </div>
-    <div class="card-lift" style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:32px">
-      <h3 style="margin:0 0 10px; font-size:21px; font-weight:700; letter-spacing:-0.01em">Chord identifier</h3>
-      <p style="margin:0; font-size:16px; line-height:1.65; color:#6D5A4A">Holding a shape you cannot name? Tap it onto the fretboard and Fret Not tells you what it is, then saves it to a song or your own library.</p>
+  </section>
+
+  <!-- Step 4 -->
+  <section id="step-4" class="chapter c4 flip" data-step="4">
+    <div class="bignum" aria-hidden="true">4</div>
+    <div class="wrap">
+      <div class="fade-in-up">
+        <div class="step-tag"><em>4</em>Step four</div>
+        <h2 class="h2">Build a songbook you can&nbsp;play.</h2>
+        <p class="lede">Never forget a song again. Every song you learn stays saved with its chords, capo, and strumming, so a month from now you pull it up and play, for yourself, for friends, or around a&nbsp;campfire.</p>
+        <ul class="tags"><li>Filter by chord</li><li>Filter by capo</li><li>Star your favorites</li><li>Peek at chords in the list</li></ul>
+      </div>
+      <div class="visual"><img src="images/2_0/song_list.png" alt="The song list in Fret Not with filters and search" class="shot" ></div>
     </div>
-    <div class="card-lift" style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:32px">
-      <h3 style="margin:0 0 10px; font-size:21px; font-weight:700; letter-spacing:-0.01em">Built-in tuner</h3>
-      <p style="margin:0; font-size:16px; line-height:1.65; color:#6D5A4A">Real-time pitch detection, string by string, with alternate tunings supported. No second app to go and find.</p>
-    </div>
-    <div class="card-lift" style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:32px">
-      <h3 style="margin:0 0 10px; font-size:21px; font-weight:700; letter-spacing:-0.01em">Build a practice streak</h3>
-      <p style="margin:0; font-size:16px; line-height:1.65; color:#6D5A4A">Fret Not counts every day you play and keeps your streak alive, with a nudge the evening before you would break it. The habit is what carries you past those first months.</p>
-    </div>
-    <div class="card-lift" style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:32px">
-      <h3 style="margin:0 0 10px; font-size:21px; font-weight:700; letter-spacing:-0.01em">Import a Spotify playlist</h3>
-      <p style="margin:0; font-size:16px; line-height:1.65; color:#6D5A4A">Bring a whole playlist in at once and every song lands in your list, so you can fill your songbook in one go instead of one at a time.</p>
-    </div>
-    <div class="card-lift" style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:32px">
-      <h3 style="margin:0 0 10px; font-size:21px; font-weight:700; letter-spacing:-0.01em">iCloud sync, no account</h3>
-      <p style="margin:0; font-size:16px; line-height:1.65; color:#6D5A4A">Your songs follow you from iPhone to iPad through your own iCloud, so your songbook is the same on every device.</p>
+  </section>
+</div>
+
+<!-- More features -->
+<section id="features" class="more">
+  <div class="wrap">
+    <p class="kicker">Also in the app</p>
+    <h2 class="h2">The rest of what you&nbsp;get.</h2>
+    <div class="bento">
+      <div class="tile t-a"><div class="big">Streak</div><h3>A practice streak</h3><p>Fret Not counts every day you play, with a nudge the evening before you&rsquo;d break it. The habit is what carries you past the first&nbsp;months.</p></div>
+      <div class="tile t-b"><div class="big">E A D G B E</div><h3>Built-in tuner</h3><p>Real-time pitch detection, string by string, with alternate tunings like Drop D and Open G. It never&nbsp;records.</p></div>
+      <div class="tile t-c"><h3>Chord identifier</h3><p>Holding a shape you can&rsquo;t name? Tap it onto the fretboard and Fret Not tells you what it&nbsp;is.</p></div>
+      <div class="tile t-d"><h3>A full chord library</h3><p>Browse every chord any time, each with a picture of where your fingers&nbsp;go.</p></div>
+      <div class="tile t-e"><h3>Private, no account</h3><p>No sign-in, no ads. Your songs sync between iPhone and iPad through your own iCloud, and open&nbsp;offline.</p></div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="fade-in-up" style="max-width:820px; margin:0 auto; padding:clamp(72px,10vw,120px) 24px 0">
-  <div style="margin-bottom:40px">
-    <div class="m-eyebrow" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#E57020; margin-bottom:14px">FAQ</div>
-    <h2 style="margin:0; font-size:clamp(32px,4.6vw,46px); font-weight:800; letter-spacing:-0.02em; line-height:1.1">Questions, answered</h2>
-  </div>
-  <div style="display:grid; gap:16px">
+<section id="faq">
+  <div class="wrap">
+    <div class="side">
+      <p class="kicker">FAQ</p>
+      <h2 class="h2">Questions, answered.</h2>
+    </div>
+    <div>
     <details open>
       <summary><h3>What is Fret Not?</h3></summary>
       <div class="faq-a">Fret Not is a free iOS app that helps beginner guitarists play the songs they love. Add a song, get chords you can actually play, practice it with strumming, tuning and Spotify play-along, then keep it in your songbook so weeks later you pull it up and play instead of learning it from scratch again.</div>
@@ -572,33 +683,19 @@
       <summary><h3>Does the tuner record me?</h3></summary>
       <div class="faq-a">No. The tuner listens through your microphone to detect pitch in real time. The audio is processed on your device and is never recorded or sent anywhere.</div>
     </details>
+    </div>
   </div>
 </section>
 
-{% comment %} Social-proof section hidden for now — a single App Store review reads thin (currently 13 ratings at 4.9). Unwrap this Liquid comment to bring it back once there are more reviews to show.
-<!-- Social proof -->
-<section class="fade-in-up" style="max-width:720px; margin:0 auto; padding:clamp(72px,10vw,120px) 24px 0; text-align:center">
-  <div style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:28px">
-    <span style="color:#F38C03; font-size:22px; letter-spacing:3px" aria-hidden="true">★★★★★</span>
-    <span style="font-size:18px; font-weight:700; color:#3D2E1F">4.9 on the App Store</span>
-    <span style="font-size:16px; color:#9A8A7C">&middot; 627 downloads</span>
-  </div>
-  <div style="background:#fff; border:0.5px solid rgba(0,0,0,0.08); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:clamp(28px,4vw,40px); text-align:left; max-width:560px; margin:0 auto">
-    <h3 style="margin:0 0 12px; font-size:18px; font-weight:700; color:#3D2E1F">Lovely simple but well designed app</h3>
-    <p style="margin:0 0 16px; font-size:17px; line-height:1.7; color:#6D5A4A">&ldquo;This easy to use app can help for tuning or just keeping track of songs that you mostly know but just need to remember which chords and tuning and capo it might need. Nice to have a simple app that doesn&rsquo;t require signing up or signing in.&rdquo;</p>
-    <div style="font-size:14px; color:#9A8A7C">MaxStruever &middot; App Store</div>
-  </div>
-</section>
-{% endcomment %}
+{% comment %} Social-proof section removed in the redesign; a single App Store review read thin (13 ratings at 4.9). Bring a reviews band back once there are more to show. {% endcomment %}
 
-<!-- CTA -->
-<section class="fade-in-up" style="max-width:1152px; margin:clamp(72px,10vw,120px) auto 0; padding:0 24px">
-  <div style="background:linear-gradient(135deg,#E57020 0%,#B35A00 100%); border-radius:32px; padding:clamp(56px,8vw,88px) clamp(24px,4vw,40px); text-align:center">
-    <h2 style="margin:0; font-size:clamp(32px,4.8vw,48px); font-weight:800; color:#fff; letter-spacing:-0.02em; line-height:1.1">We want you to still be playing the guitar a year from&nbsp;now.</h2>
-    <p style="margin:18px auto 34px; font-size:18px; line-height:1.6; color:rgba(255,255,255,0.92); max-width:520px">Start with a song you love. Be the one in ten who sticks with it. Free on iPhone and iPad.</p>
-    <a href="https://apps.apple.com/app/id6756530936" target="_blank" rel="noopener noreferrer" class="btn-white" style="display:inline-flex; align-items:center; gap:11px; font-size:17px; font-weight:700; color:#B35A00; background:#fff; padding:17px 32px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,0.18)">
-      <svg width="19" height="23" viewBox="0 0 20 24" fill="#B35A00" aria-hidden="true"><path d="M14.5 12.3c0-2.8 2.3-4.1 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.6-1C3 5.9 1 7.3 0 9.5c-2 3.5-.5 8.6 1.4 11.4.9 1.4 2 2.9 3.5 2.9 1.4-.1 2-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.5-3.2 1.5-3.3-.1 0-2.9-1.1-3.1-4.4zM12 3.5c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z"></path></svg>
-      Download on the App Store</a>
+<!-- Final CTA -->
+<section class="final">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="disp">Still playing a year from&nbsp;now.</h2>
+    <p class="lede">Start with a song you love. Be the one in ten who sticks with it. Free on iPhone and iPad.</p>
+    <a href="https://apps.apple.com/app/id6756530936" target="_blank" rel="noopener noreferrer" class="btn btn-w"><svg width="19" height="23" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M14.5 12.3c0-2.8 2.3-4.1 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.6-1C3 5.9 1 7.3 0 9.5c-2 3.5-.5 8.6 1.4 11.4.9 1.4 2 2.9 3.5 2.9 1.4-.1 2-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.5-3.2 1.5-3.3-.1 0-2.9-1.1-3.1-4.4zM12 3.5c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z"></path></svg> Download on the App Store</a>
   </div>
 </section>
 
@@ -607,6 +704,15 @@
 </div>
 
 <script src="animations.js"></script>
+<script>
+{
+  const links = [...document.querySelectorAll('.rail a')];
+  const chapters = [...document.querySelectorAll('.chapter[data-step]')];
+  const mark = n => links.forEach((a, i) => { a.classList.toggle('on', i + 1 === n); a.classList.toggle('done', i + 1 < n); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(+e.target.dataset.step); }), { rootMargin: '-45% 0px -50% 0px' });
+  chapters.forEach(c => io.observe(c));
+}
+</script>
 
 </body>
 </html>
