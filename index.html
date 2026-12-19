@@ -307,22 +307,15 @@
       @keyframes mq { to { transform:translateX(-50%); } }
 
       /* Problem */
-      .problem { padding:clamp(80px,11vw,150px) 0 clamp(64px,8vw,110px); }
-      .chain { list-style:none; margin:clamp(40px,5vw,64px) 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; counter-reset:c; }
-      .chain li { position:relative; padding:26px 22px 0 0; border-top:3px solid var(--ink); }
-      .chain li::before { counter-increment:c; content:counter(c); position:absolute; top:-16px; left:0; width:28px; height:28px; border-radius:50%; background:var(--cream); border:3px solid var(--ink); font-size:13px; font-weight:800; display:grid; place-items:center; }
-      .chain b { display:block; font-stretch:85%; font-weight:850; font-size:clamp(20px,2vw,26px); line-height:1.05; letter-spacing:-0.01em; margin-top:8px; }
-      .chain p { margin:10px 0 0; font-size:16px; line-height:1.5; color:var(--mute); }
-      .chain li:last-child { border-top-style:dashed; border-top-color:var(--orange); }
-      .chain li:last-child::before { background:var(--orange); border-color:var(--orange); color:#fff; content:"\2715"; }
-      .chain li:last-child b { color:var(--orange); }
-      .stakes { margin-top:clamp(64px,8vw,110px); background:var(--ink); color:#fff; border-radius:28px; padding:clamp(28px,4.5vw,64px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,4vw,56px); align-items:end; }
-      .stakes .n { font-stretch:66%; font-weight:900; white-space:nowrap; font-size:clamp(64px,8.4vw,120px); line-height:.85; color:var(--flame); letter-spacing:-0.03em; }
-      .stakes .n + p { margin:14px 0 0; font-size:17px; line-height:1.45; color:rgba(255,255,255,.82); }
-      .stakes .verdict { font-stretch:90%; font-weight:800; font-size:clamp(24px,2.6vw,34px); line-height:1.1; letter-spacing:-0.015em; margin:0; }
-      .stakes .verdict em { font-style:normal; color:var(--flame); }
-      .stakes .src { grid-column:1/-1; font-size:13px; color:rgba(255,255,255,.5); margin:0; }
-      .stakes .src a { color:rgba(255,255,255,.75); text-decoration:underline; }
+      .problem { padding:clamp(64px,8vw,110px) 0; }
+      .why { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px,6vw,96px); align-items:center; }
+      .figs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px clamp(20px,3vw,40px); }
+      .figs .n { font-stretch:66%; font-weight:900; white-space:nowrap; font-size:clamp(64px,8vw,112px); line-height:.85; color:var(--orange); letter-spacing:-0.03em; }
+      .figs p { margin:12px 0 0; font-size:16px; line-height:1.45; color:var(--mute); }
+      .figs .src { grid-column:1/-1; font-size:13px; margin:0; }
+      .figs .src a { color:var(--mute); text-decoration:underline; }
+      .problem .h2 { font-size:clamp(36px,4.6vw,64px); }
+      .problem .lede { color:var(--mute); }
 
       /* How it works: overview + rail */
       .how { background:var(--night); color:#fff; padding:clamp(80px,10vw,140px) 0 clamp(56px,7vw,90px); }
@@ -441,11 +434,7 @@
         .chapter .visual, .chapter.flip .visual { order:2; }
         .h2 br { display:none; }
         #faq .side { position:static; }
-        .chain { grid-template-columns:minmax(0,1fr); gap:22px; }
-        .chain li { border-top:0; border-left:3px solid var(--ink); padding:0 0 0 26px; }
-        .chain li:last-child { border-left-style:dashed; border-left-color:var(--orange); }
-        .chain li::before { top:-2px; left:-16px; }
-        .stakes { grid-template-columns:minmax(0,1fr); }
+        .why { grid-template-columns:minmax(0,1fr); }
         .steps-overview { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:40px; }
         .steps-overview::before { display:none; }
         .bento { grid-template-columns:minmax(0,1fr); }
@@ -491,19 +480,16 @@
 <section class="problem">
   <div class="wrap fade-in-up">
     <p class="kicker">Why Fret Not exists</p>
-    <h2 class="h2">You love a song.<br>You can&rsquo;t play it&nbsp;yet.</h2>
-    <ol class="chain">
-      <li><b>Five versions</b><p>You search for the chords and find five versions of the same song.</p></li>
-      <li><b>Which one is easiest?</b><p>None of them say, so you pick one and hope.</p></li>
-      <li><b>Barre chords</b><p>It&rsquo;s full of F and Bm, shapes your fingers can&rsquo;t make yet.</p></li>
-      <li><b>A different tutorial</b><p>The YouTube video uses different chords from the chart.</p></li>
-      <li><b>You give up</b><p>You put the song down and move on to another.</p></li>
-    </ol>
-    <div class="stakes">
-      <div><div class="n">1 in 10</div><p>who start learning guitar are still playing a year later.</p></div>
-      <div><div class="n">90 days</div><p>is when most of the other nine give up.</p></div>
-      <p class="verdict">The songs you love carry you through those <em>90&nbsp;days</em>. So Fret Not starts with&nbsp;them.</p>
-      <p class="src">Source: <a href="https://www.musicradar.com/news/90-of-beginner-guitar-players-give-up-within-a-year-says-fender" target="_blank" rel="noopener noreferrer">Fender research on new guitar players, 2019</a></p>
+    <div class="why">
+      <div class="figs">
+        <div><div class="n">1 in 10</div><p>people who start guitar are still playing a year later.</p></div>
+        <div><div class="n">90 days</div><p>is when most of the others give up.</p></div>
+        <p class="src">Source: <a href="https://www.musicradar.com/news/90-of-beginner-guitar-players-give-up-within-a-year-says-fender" target="_blank" rel="noopener noreferrer">Fender research on new guitar players, 2019</a></p>
+      </div>
+      <div>
+        <h2 class="h2">The songs you love keep you&nbsp;playing.</h2>
+        <p class="lede">Finding how to play them is the hard part. The chords are scattered across YouTube and chord sites, at every level, and few versions fit a beginner. Fret Not puts everything for each song in one&nbsp;place.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -512,7 +498,7 @@
 <section id="how" class="how">
   <div class="wrap">
     <p class="kicker" style="color:var(--flame)">How it works</p>
-    <h2 class="h2">From a song you love<br>to a song you can&nbsp;play.</h2>
+    <h2 class="h2">From a song you love <br>to a song you can&nbsp;play.</h2>
     <p class="lede">Every step happens in one app, from finding the song to playing it for&nbsp;friends.</p>
     <ol class="steps-overview">
       <li><a href="#step-1"><span class="num">1</span><b>Find a song you love</b><span>Search Spotify, type it in, or import a playlist.</span></a></li>
