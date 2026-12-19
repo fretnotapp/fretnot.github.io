@@ -1207,8 +1207,8 @@ a {
     --fnd-card-shadow:   rgba(0,0,0,0.05);
     --fnd-seg-shadow:    rgba(0,0,0,0.10);
     --fnd-primary:       #1C1917;   /* Color.primary (near-black, warm) */
-    --fnd-secondary:     #8C857D;   /* Color.secondary */
-    --fnd-on-accent:     #FFFFFF;
+    --fnd-secondary:     #6E675F;   /* darker than Color.secondary so small text passes WCAG AA */
+    --fnd-on-accent:     #2F2318;   /* dark text on the accent passes AA; white on #F38C03 does not */
 
     /* ---- Spacing / radii tokens ---- */
     --fnd-sm: 8px;  --fnd-md: 12px;  --fnd-lg: 16px;  --fnd-xl: 20px;
@@ -1245,7 +1245,7 @@ a {
     color: var(--fnd-secondary);
     transition: color .4s ease-in-out;
 }
-.fretnot-demo .fnd-caption.is-pro { color: var(--fnd-accent); }
+.fretnot-demo .fnd-caption.is-pro { color: var(--fnd-accent-text); }
 .fretnot-demo .fnd-cap-icon { display: inline-flex; }
 .fretnot-demo .fnd-cap-icon svg { width: 14px; height: 14px; display: block; }
 .fretnot-demo .fnd-cap-text { font-size: 12px; font-weight: 600; }
@@ -1398,11 +1398,13 @@ a {
    ========================================================================== */
 nav a, footer a { text-decoration: none; }
 .nav-link { transition: color .2s cubic-bezier(.4,0,.2,1); }
-.nav-link:hover { color: #E57020; }
+.nav-link:hover { color: #A85014; }
 .btn-cta { transition: all .2s cubic-bezier(.4,0,.2,1); }
 .btn-cta:hover { background: #B35A00; color: #fff; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
 .foot-link { transition: color .15s cubic-bezier(.4,0,.2,1); }
-.foot-link:hover { color: #E57020; }
+.foot-link:hover { color: #A85014; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 12px 18px; border-radius: 10px; background: #2F2318; color: #fff; font-weight: 700; text-decoration: none; transition: top .2s; }
+.skip-link:focus { top: 12px; }
 @media (max-width: 760px) { #nav-links { display: none !important; } }
 
 /* Pain-points "you are not alone" stat rows: big number stacked above its
