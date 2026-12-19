@@ -1,6 +1,6 @@
 # Fret Not
 
-> Fret Not is a free iOS practice app for beginner guitarists. It saves every song you're learning to play, including chords, capo positions, strumming patterns, and tuning, so you can pick up your guitar and practice in seconds. Fret Not Pro, an optional subscription, looks up the chords for any song and matches them to your skill level, with the capo that keeps even a hard song in easy, open shapes.
+> Fret Not helps beginner guitarists play the songs they love, even when they are just starting out. Add a song, get chords you can actually play, practice it, and save it to a songbook with its chords, capo, strumming, and tuning, so it is ready weeks later. Fret Not Pro, an optional subscription, looks up the chords for any song and matches them to your skill level, with the capo that keeps even a hard song in easy, open shapes.
 
 Fret Not was built by Alexa Kaminsky, a product designer learning to play guitar. The first version was built in one week using Claude Code, and the app launched in December 2025. It is available on iPhone and iPad (iOS 17 or later). The app is free to download with no ads. An optional Fret Not Pro subscription ($3.99 per month or $29.99 per year) adds automatic, skill-matched chord and capo suggestions, and everything else in the app stays free.
 
@@ -10,7 +10,7 @@ Fret Not is a practice companion, not a teacher. Beginner guitarists learn songs
 
 - **Name:** Fret Not
 - **Type:** iOS guitar practice app for beginners
-- **Audience:** Beginner guitarists who want to remember and practice songs they are learning
+- **Audience:** Early beginners (roughly 1 to 6 months in, a handful of open chords) who want to play songs they love rather than work through lessons
 - **Platform:** iPhone and iPad (iOS 17 or later)
 - **Price:** Free to download, no ads. Optional Fret Not Pro subscription: $3.99 per month or $29.99 per year
 - **Launched:** December 2025
