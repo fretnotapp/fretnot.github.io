@@ -426,7 +426,8 @@
       .seg-thumb { position:absolute; top:5px; bottom:5px; left:5px; width:calc(50% - 5px); border-radius:999px; background:var(--ink); box-shadow:0 6px 16px rgba(47,35,24,.3); transition:transform .5s var(--spring); }
       .seg[data-on="pro"] .seg-thumb { transform:translateX(100%); }
       .seg-btn { position:relative; z-index:1; min-height:48px; border:0; background:none; border-radius:999px; font:800 16px/1.1 "Figtree",sans-serif; color:var(--ink); cursor:pointer; padding:0 10px; }
-      .seg-btn small { display:inline-block; margin-left:4px; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:3px 7px; border-radius:999px; background:var(--ink); color:#fff; vertical-align:2px; }
+      .seg-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:60px; }
+      .seg-btn small { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:3px 7px; border-radius:999px; background:var(--ink); color:#fff; }
       .seg-btn { transition:color .3s; }
       .seg-btn[aria-pressed="true"] { color:#fff; }
       .seg-btn[aria-pressed="true"] small { background:#fff; color:var(--ink); }
@@ -492,6 +493,7 @@
         .cta-row { display:flex; align-items:center; gap:24px; }
         .meta { text-align:left; }
         .btn { display:inline-flex; }
+        .seg-btn { flex-direction:row; gap:6px; min-height:52px; }
       }
       @media (min-width: 900px) {
         .hero { padding:64px 0 96px; }
@@ -627,7 +629,7 @@
           <div class="seg" role="group" aria-label="Ways to add chords">
             <span class="seg-thumb" aria-hidden="true"></span>
             <button type="button" class="seg-btn" data-mode="manual" aria-pressed="true">Type them in <small>Free</small></button>
-            <button type="button" class="seg-btn" data-mode="pro" aria-pressed="false">Fret Not Pro</button>
+            <button type="button" class="seg-btn" data-mode="pro" aria-pressed="false">Picked for you <small>Pro</small></button>
           </div>
         </div>
         <div class="s2-demo" data-reveal style="--i:2">
