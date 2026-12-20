@@ -37,74 +37,151 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="fret_not_icon.png">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Figtree:wght@400..800&family=Caveat:wght@600..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style>
-        /* Content styled to match the landing page's warm palette and type
-           (shared nav + footer styles live in styles.css). */
-        body { background:#FAF7F5; }
-        .about-section {
-            background: transparent;
-            padding: clamp(64px,9vw,110px) 0;
-        }
-        .about-content {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        .about-content h1 {
-            font-size: clamp(32px,4.6vw,46px);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            color: #3D2E1F;
-        }
-        .about-content p {
-            margin-bottom: 1.4rem;
-            color: #6D5A4A;
-            font-size: 18px;
-            line-height: 1.7;
-        }
-        .about-content p:first-of-type {
-            font-size: 20px;
-            font-weight: 600;
-            color: #3D2E1F;
-        }
-        .about-content a { color: #3D2E1F; text-decoration: underline; text-decoration-color: #E57020; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-        .about-content a:hover { color: #B35A00; }
+      /* Matches the homepage (index.html): same tokens, type, waves and closing band. Mobile first. */
+      :root {
+        --cream:#FFFBF5; --paper:#F3E9DA; --ink:#2F2318; --brown:#3D2E1F; --mute:#6D5A4A;
+        --orange:#E57020; --deep:#B35A00;
+        --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+        --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .24 0 0 0 0 .17 0 0 0 0 .1 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      }
+      body { margin:0; background:var(--cream); color:var(--ink); font:17px/1.6 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; text-wrap:pretty; overflow-x:clip; }
+      a { color:var(--ink); text-decoration:none; }
+      .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+      .narrow { max-width:760px; }
+      .grain { background-image:var(--grain); }
+      h1, .disp, .pull { font-family:"Gabarito", "Figtree", sans-serif; }
+      .kicker { margin:0 0 14px; font-weight:700; font-size:14px; color:var(--ink); display:flex; align-items:center; gap:10px; }
+      .kicker::before { content:""; width:22px; height:3px; border-radius:3px; background:var(--orange); }
+      .lede { margin:18px 0 0; font-size:clamp(17px,4.4vw,20px); line-height:1.6; color:var(--mute); max-width:34em; }
+      .hand { font-family:"Caveat", cursive; font-weight:700; color:var(--brown); }
+      .btn { display:flex; justify-content:center; align-items:center; gap:11px; min-height:56px; padding:0 30px; border-radius:999px; font-weight:800; font-size:19px; transition:transform .35s var(--spring), box-shadow .35s var(--ease); }
+      .btn:active { transform:scale(.97); }
+      .btn-w { background:#fff; color:var(--orange); box-shadow:0 12px 28px rgba(61,46,31,.22); }
+      :focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:8px; }
+      .edge { position:relative; }
+      .wave { position:absolute; left:0; top:1px; width:100%; height:clamp(18px,4vw,44px); transform:translateY(-100%); display:block; fill:currentColor; pointer-events:none; }
+      .js [data-reveal] { opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--i,0) * 90ms); }
+      .js [data-reveal].in { opacity:1; transform:none; }
+
+      /* Header */
+      .story-hero { background-color:var(--cream); padding:48px 0 64px; }
+      .story-hero h1 { margin:0; font-weight:850; font-size:clamp(46px,12vw,96px); line-height:.95; letter-spacing:-0.04em; }
+      .story-hero .sub { margin:22px 0 0; font-family:"Gabarito", sans-serif; font-weight:700; font-size:clamp(22px,5.6vw,30px); line-height:1.25; letter-spacing:-0.015em; color:var(--ink); }
+      .story-hero .sub a { text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:3px; text-underline-offset:4px; }
+
+      /* Story */
+      .story { color:var(--paper); }
+      .story > .inner { background-color:var(--paper); color:var(--ink); padding:56px 0 80px; }
+      .story-body p { margin:0 0 1.3em; font-size:18px; line-height:1.75; color:var(--mute); max-width:36em; }
+      .story-body p.first { font-size:clamp(20px,5vw,24px); line-height:1.5; font-weight:600; color:var(--ink); }
+      .story-body p.pull { margin:44px 0; padding:2px 0 2px 22px; border-left:5px solid var(--orange); font-weight:800; font-size:clamp(26px,6.4vw,38px); line-height:1.15; letter-spacing:-0.02em; color:var(--ink); max-width:20em; }
+      .story-body a { text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:3px; }
+      .story-body a:hover { color:var(--deep); }
+      .story-body .sig { margin:6px 0 0; font-size:44px; line-height:1; color:var(--brown); transform:rotate(-3deg); transform-origin:left; }
+
+      /* Closing band (same as the homepage) */
+      .final { color:var(--orange); } .final > .inner { background-color:var(--orange); color:#fff; padding:72px 0 88px; position:relative; overflow:hidden; }
+      .final .disp { margin:0; font-weight:850; font-size:clamp(46px,12.5vw,108px); line-height:.95; letter-spacing:-0.04em; max-width:12ch; }
+      .final .lede { color:var(--ink); }
+      .reasons { list-style:none; margin:24px 0 0; padding:0; display:grid; gap:12px; }
+      .reasons li { display:flex; gap:12px; align-items:flex-start; font-size:17px; font-weight:700; line-height:1.4; color:var(--ink); }
+      .reasons svg { flex:none; margin-top:1px; }
+      .final .btn { margin-top:32px; }
+      .final .hand { margin:18px 0 0; font-size:28px; color:var(--ink); transform:rotate(-2deg); transform-origin:left; }
+      .final .ring { position:absolute; border-radius:50%; border:28px solid rgba(255,255,255,.12); pointer-events:none; }
+      .final .r1 { width:340px; height:340px; right:-140px; bottom:-120px; animation:float 9s ease-in-out infinite; }
+      .final .r2 { width:160px; height:160px; right:60px; top:-70px; border-width:18px; animation:float 7s ease-in-out -2s infinite; }
+      @keyframes float { 50% { transform:translateY(-18px) rotate(8deg); } }
+
+      @media (min-width: 640px) {
+        .wrap { padding:0 32px; }
+        .btn { display:inline-flex; }
+      }
+      @media (min-width: 900px) {
+        .story-hero { padding:88px 0 104px; }
+        .story > .inner { padding:96px 0 120px; }
+        .final > .inner { padding:120px 0 136px; }
+        .final .r1 { width:560px; height:560px; right:-160px; bottom:-220px; border-width:56px; }
+        .reasons li { font-size:19px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js [data-reveal] { opacity:1 !important; transform:none !important; transition:none !important; }
+        .final .ring { animation:none; }
+      }
     </style>
 </head>
 <body>
     {% include nav.html %}
 
     <main id="main">
-    <section class="about-section">
-        <div class="about-content">
-        <h1>Creation Story</h1>
-        
-        <p><strong>Hi, I'm <a href="http://alexakaminsky.com" target="_blank" rel="noopener noreferrer">Alexa</a>. Thanks for checking out my app</strong> 🙂</p>
-
-        <p>By day, I'm a product designer. By night, I'm learning to play the guitar.</p>
-
-        <p>I've always had a drawer full of ideas I couldn't build myself. My university degree was half computer science, half UX. I was good at the UX part. The computer science part mostly happened during very long TA office hours.</p>
-
-        <p>Earlier this year, I started learning guitar. I'd watch YouTube tutorials, feel great about it, and then forget everything a week later. I started writing songs, chords, and strumming patterns on my whiteboard, but I ran out of space fast.</p>
-
-        <p>I tried a bunch of existing guitar apps. Most of them were packed with features I didn't need and had way too many ads. I just wanted a simple, structured way to track the songs I was learning.</p>
-
-        <p>Using Claude Code, I spent one week building the first version of Fret Not. I was amazed seeing my ideas come to life as quickly as I was having them.</p>
-
-        <p>I was having so much fun building it that I figured: if this is useful for me, maybe it's useful for other people learning guitar too.</p>
-
-        <p>Now at version 2.0 (and counting), I'm having just as much fun building the app as I am learning to play the guitar.</p>
-
-        <p>Thank you for taking the time to use Fret Not and if you have <a href="mailto:fretnotapp@gmail.com">ideas on how to make it better</a>, I'm all ears.</p>
-        </div>
+    <section class="story-hero grain">
+      <div class="wrap narrow">
+        <p class="kicker" data-reveal>About</p>
+        <h1 data-reveal style="--i:1">Creation story.</h1>
+        <p class="sub" data-reveal style="--i:2">Hi, I&rsquo;m <a href="http://alexakaminsky.com" target="_blank" rel="noopener noreferrer">Alexa</a>. Thanks for checking out my app 🙂</p>
+      </div>
     </section>
+
+    <section class="story edge">
+      <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+      <div class="inner grain">
+        <article class="wrap narrow story-body">
+          <p class="first" data-reveal>By day, I&rsquo;m a product designer. By night, I&rsquo;m learning to play the guitar.</p>
+
+          <p data-reveal>I&rsquo;ve always had a drawer full of ideas I couldn&rsquo;t build myself. My university degree was half computer science, half UX. I was good at the UX part. The computer science part mostly happened during very long TA office hours.</p>
+
+          <p data-reveal>Earlier this year, I started learning guitar. I&rsquo;d watch YouTube tutorials, feel great about it, and then forget everything a week later. I started writing songs, chords, and strumming patterns on my whiteboard, but I ran out of space fast.</p>
+
+          <p data-reveal>I tried a bunch of existing guitar apps. Most of them were packed with features I didn&rsquo;t need and had way too many ads. I just wanted a simple, structured way to track the songs I was learning.</p>
+
+          <p data-reveal>Using Claude Code, I spent one week building the first version of Fret Not. I was amazed seeing my ideas come to life as quickly as I was having them.</p>
+
+          <p class="pull" data-reveal>I was having so much fun building it that I figured: if this is useful for me, maybe it&rsquo;s useful for other people learning guitar too.</p>
+
+          <p data-reveal>Now at version 2.0 (and counting), I&rsquo;m having just as much fun building the app as I am learning to play the guitar.</p>
+
+          <p data-reveal>Thank you for taking the time to use Fret Not and if you have <a href="mailto:fretnotapp@gmail.com">ideas on how to make it better</a>, I&rsquo;m all ears.</p>
+
+          <p class="hand sig" data-reveal aria-hidden="true">Alexa</p>
+        </article>
+      </div>
+    </section>
+
+<!-- Final call to action -->
+<section class="final edge">
+  <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V22C160 2 340 0 520 14s380 30 560 16 260-26 360-18V44Z"/></svg>
+  <div class="inner grain">
+    <div class="ring r1" aria-hidden="true"></div>
+    <div class="ring r2" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <h2 class="disp" data-reveal>Play the songs you&nbsp;love.</h2>
+      <p class="lede" data-reveal style="--i:1">Pick the song you&rsquo;ve wanted to play for months. Add it today, and it&rsquo;s ready at your next&nbsp;practice.</p>
+      <ul class="reasons" data-reveal style="--i:2">
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free to download, with no account and no ads.</li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Chords, capo, strumming, and tuning for every song, in one place.</li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Chords at your skill level with Fret Not Pro, from $3.99 a month.</li>
+      </ul>
+      <a href="https://apps.apple.com/app/id6756530936" target="_blank" rel="noopener noreferrer" class="btn btn-w" data-reveal style="--i:3"><svg width="19" height="23" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M14.5 12.3c0-2.8 2.3-4.1 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.6-1C3 5.9 1 7.3 0 9.5c-2 3.5-.5 8.6 1.4 11.4.9 1.4 2 2.9 3.5 2.9 1.4-.1 2-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.5-3.2 1.5-3.3-.1 0-2.9-1.1-3.1-4.4zM12 3.5c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z"></path></svg> Download on the App Store</a>
+      <p class="hand" data-reveal style="--i:4">Fret not. You&rsquo;ll never forget a song you learned.</p>
+    </div>
+  </div>
+</section>
     </main>
     {% include footer.html %}
 
-    <script src="animations.js"></script>
+    <script>
+    (() => {
+      const els = document.querySelectorAll('[data-reveal]');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(e => io.observe(e));
+    })();
+    </script>
 </body>
 </html>
-
