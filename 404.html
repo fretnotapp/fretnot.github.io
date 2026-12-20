@@ -1,0 +1,50 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | Fret Not</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/fret_not_icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700..900&family=Figtree:wght@400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+      :root { --cream:#FFFBF5; --ink:#2F2318; --brown:#3D2E1F; --mute:#6D5A4A; --orange:#E57020;
+        --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.22,1,.36,1); }
+      body { margin:0; background:var(--cream); color:var(--ink); font:17px/1.6 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; text-wrap:pretty; }
+      a { color:var(--ink); text-decoration:none; }
+      :focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:8px; }
+      .nf { max-width:760px; margin:0 auto; padding:72px 20px 88px; }
+      .nf .kicker { margin:0 0 14px; font-weight:700; font-size:14px; display:flex; align-items:center; gap:10px; }
+      .nf .kicker::before { content:""; width:22px; height:3px; border-radius:3px; background:var(--orange); }
+      .nf h1 { margin:0; font-family:"Gabarito","Figtree",sans-serif; font-weight:850; font-size:clamp(46px,12vw,96px); line-height:.95; letter-spacing:-0.04em; }
+      .nf p.lede { margin:22px 0 0; font-size:clamp(17px,4.4vw,20px); color:var(--mute); max-width:30em; }
+      .nf .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+      .nf .btn { display:inline-flex; align-items:center; min-height:56px; padding:0 30px; border-radius:999px; font-weight:800; font-size:19px; transition:transform .35s var(--spring); }
+      .nf .btn:active { transform:scale(.97); }
+      .nf .btn-o { background:var(--orange); color:#fff; box-shadow:0 12px 28px rgba(229,112,32,.32); }
+      .nf .btn-l { border:2px solid rgba(61,46,31,.18); }
+      .nf .hand { margin:28px 0 0; font-family:"Caveat",cursive; font-weight:700; font-size:28px; color:var(--brown); transform:rotate(-2deg); transform-origin:left; }
+      @media (min-width:900px) { .nf { padding:120px 32px 140px; } }
+    </style>
+</head>
+<body>
+    {% include nav.html %}
+    <main id="main" class="nf">
+      <p class="kicker">404</p>
+      <h1>Wrong fret.</h1>
+      <p class="lede">We couldn&rsquo;t find that page. It may have moved, or the link has a typo.</p>
+      <div class="row">
+        <a href="/" class="btn btn-o">Go to the home page</a>
+        <a href="/#faq" class="btn btn-l">Read the FAQ</a>
+      </div>
+      <p class="hand">Fret not. Your songs are right where you left&nbsp;them.</p>
+    </main>
+    {% include footer.html %}
+</body>
+</html>
