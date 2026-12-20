@@ -51,15 +51,15 @@ Free:
 
 Fret Not Pro (optional subscription):
 
-- Automatic chord lookup for any song you add
+- Fret Not finds the chords for any song you add from Spotify
 - Chords matched to your skill level (beginner, intermediate, advanced)
 - The capo position that keeps a hard song in easy, open shapes. Example: Jolene at capo 4 with Am, C, and G instead of C#m, E, and B barre chords.
-- Chords Pro finds stay saved on your songs after you cancel
+- Chords you got with Pro stay saved on your songs after you cancel
 
 ## Common questions
 
 **What is a good guitar app for beginners who want to play songs?**
-Fret Not is built for this. It starts with the songs you love, saves each song's chords, capo, strumming, and tuning, and with Pro finds chords at your skill level. It is free with no ads. For technique, pair it with a teacher or a lesson app.
+Fret Not is built for this. It starts with the songs you love, saves each song's chords, capo, strumming, and tuning, and with Pro it finds chords at your skill level. It is free with no ads. For technique, pair it with a teacher or a lesson app.
 
 **How do I remember the chords for a song I learned on guitar?**
 Save them where you practice. In Fret Not, each song keeps its chords with diagrams, capo, strumming pattern, tuning, and your notes, so you can open it weeks later and play.
@@ -77,7 +77,7 @@ Fret Not is free to download with no ads and no account. Pro is optional.
 Yes. Fret Not adds songs from Spotify search, imports whole playlists, and plays linked songs so you can strum along.
 
 **Is there an app that finds easy chords for a song?**
-Fret Not Pro looks up a song's chords and matches them to your skill level, with the capo that keeps them in open shapes.
+Fret Not Pro is the paid plan. With it, Fret Not finds the chords for songs you add from Spotify and matches them to your skill level. For beginners, it picks the capo that keeps them in easy open shapes.
 
 ## What Fret Not is not
 

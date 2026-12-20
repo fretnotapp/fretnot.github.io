@@ -1317,10 +1317,13 @@ a {
     transition: color .4s ease-in-out, background-color .4s ease-in-out, border-color .4s ease-in-out;
     white-space: nowrap;
 }
+/* Selected pills use a light tint with an orange outline, so the capo never
+   looks like the solid orange PRO badge in the caption. */
 .fretnot-demo .fnd-pill.is-selected {
-    color: var(--fnd-on-accent);
-    background: var(--fnd-accent);
+    color: var(--fnd-primary);
+    background: #FDEEDB;
     border-color: var(--fnd-accent);
+    box-shadow: inset 0 0 0 0.5px var(--fnd-accent);
 }
 
 /* ---- premium state ---- */
