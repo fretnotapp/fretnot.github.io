@@ -286,6 +286,14 @@
     </script>
 
     <script>document.documentElement.classList.add('js')</script>
+    <script>
+      // Keep the step rail and anchors just below the shared nav, whatever height it renders at.
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector('nav'); if (!nav) return;
+        const set = () => document.documentElement.style.setProperty('--navh', Math.ceil(nav.getBoundingClientRect().height) + 'px');
+        set(); if ('ResizeObserver' in window) new ResizeObserver(set).observe(nav);
+      });
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Figtree:wght@400..800&family=Caveat:wght@600..700&display=swap" rel="stylesheet">
@@ -294,7 +302,7 @@
       /* Warm version. Written mobile first: base rules are for phones, min-width queries widen the layout. */
       :root {
         --cream:#FFFBF5; --paper:#F3E9DA; --sand:#E9D8C1; --ink:#2F2318; --brown:#3D2E1F; --mute:#6D5A4A;
-        --orange:#E57020; --deep:#B35A00; --navh:61px;
+        --orange:#E57020; --deep:#B35A00; --navh:73px; /* fallback; the script below sets the real height of the shared nav */
         /* Accessible variants of the brand orange (WCAG 2.2 AA): */
         /* Accessibility with the real brand orange: white or orange text only at 19px+ bold or 24px+
            (large text, 3:1: #E57020 is 3.15:1 on white, 3.05:1 on the cream); dark ink for small text
