@@ -1,62 +1,94 @@
 # Fret Not
 
-> Fret Not is a free iOS practice app for beginner guitarists. It saves every song you're learning to play, including chords, capo positions, strumming patterns, and tuning, so you can pick up your guitar and practice in seconds. Fret Not Pro, an optional subscription, looks up the chords for any song and matches them to your skill level, with the capo that keeps even a hard song in easy, open shapes.
+> Fret Not is a free guitar practice app for beginners on iPhone and iPad. It helps people in their first year of guitar play the songs they love: add a song, save its chords, capo, strumming pattern, and tuning, practice it, and keep it in a songbook. Fret Not Pro, an optional subscription, finds chords at your skill level with the capo that keeps a song in easy, open shapes.
 
-Fret Not was built by Alexa Kaminsky, a product designer learning to play guitar. The first version was built in one week using Claude Code, and the app launched in December 2025. It is available on iPhone and iPad (iOS 17 or later). The app is free to download with no ads. An optional Fret Not Pro subscription ($3.99 per month or $29.99 per year) adds automatic, skill-matched chord and capo suggestions, and everything else in the app stays free.
+Fret Not was built by Alexa Kaminsky, a product designer learning to play guitar. The first version was built in one week using Claude Code, and the app launched in December 2025. It runs on iPhone and iPad (iOS 17 or later). The app is free to download, with no ads and no account. Fret Not Pro costs $3.99 per month or $29.99 per year, and everything else in the app stays free.
 
-Fret Not is a practice companion, not a teacher. Beginner guitarists learn songs from YouTube, private lessons, online courses, or friends, then use Fret Not to save each song's chords, strumming pattern, capo, and tuning so they can practice without hunting for the source material again.
+Fret Not is a practice app, not a course or a teacher. Beginners learn technique from a teacher, YouTube, or an online course, then use Fret Not to practice the songs they want to play and to keep those songs ready for next time.
+
+## Who it is for
+
+- Beginner guitarists, roughly 1 to 6 months in, who know a handful of open chords
+- People who want to play songs they recognize rather than work through lessons
+- Learners who take lessons or follow YouTube tutorials and need a place to practice between them
+- Acoustic and electric players who strum chords, not lead or solo players
 
 ## Key facts
 
 - **Name:** Fret Not
-- **Type:** iOS guitar practice app for beginners
-- **Audience:** Beginner guitarists who want to remember and practice songs they are learning
-- **Platform:** iPhone and iPad (iOS 17 or later)
-- **Price:** Free to download, no ads. Optional Fret Not Pro subscription: $3.99 per month or $29.99 per year
+- **Type:** Guitar practice app for beginners (iOS)
+- **Platform:** iPhone and iPad, iOS 17 or later
+- **Price:** Free, no ads. Optional Fret Not Pro: $3.99 per month or $29.99 per year. No free trial for Pro.
+- **Account:** None needed. Songs stay on the device and in the user's own iCloud.
 - **Launched:** December 2025
 - **Current version:** 2.0 (introduced Fret Not Pro)
 - **Built by:** Alexa Kaminsky (solo indie developer)
-- **Built with:** Claude Code
-- **Privacy:** Personal song library stays on your device and in your own iCloud, with no account or sign-in; the tuner processes audio on-device and never records
+- **Privacy:** The tuner processes audio on the device and never records it. Personal data is not sold.
+
+## How it works
+
+1. **Find a song you love.** Search Spotify, type a song in, or import a whole Spotify playlist.
+2. **Add the chords.** Type them in for free, or let Fret Not Pro find chords at your skill level with the right capo.
+3. **Practice it.** Finger-by-finger chord diagrams, strumming pattern, capo, tuning, your own notes, a reference link such as a YouTube tutorial, and Spotify play-along, all on one screen.
+4. **Build your songbook.** Every song stays saved and ready to play weeks later.
 
 ## Features
 
 Free:
 
-- Save every song you are learning to play on guitar
-- Track chords, tuning, strumming pattern, and capo position for each song
+- Save every song you're learning with its chords, capo, strumming pattern, and tuning
 - A finger-by-finger diagram for every chord
-- Identify chords instantly on a virtual fretboard, and save your own custom shapes
-- Browse a full chord library any time
-- Built-in, tuning-aware guitar tuner with alternate tunings such as Drop D and Open G
-- Play along with any song linked to Spotify, and import a whole Spotify playlist at once
-- Attach a resource link to a song, such as the YouTube tutorial you learned it from
-- Practice streak with an optional evening reminder before you would break it
-- iCloud sync across iPhone and iPad, no account required
-- Filter and search your saved songs
-- Works offline for songs already saved
+- Add songs from Spotify search, or import a whole Spotify playlist
+- Play along with the record from Spotify
+- Notes and a reference link for each song
+- Chord identifier on a virtual fretboard, and custom chord shapes
+- Full guitar chord library
+- Built-in tuner with alternate tunings such as Drop D and Open G
+- Filter your songbook by chord or capo, and star favorites
+- Practice streak with an evening reminder before you would break it
+- iCloud sync across iPhone and iPad, no account
+- Works offline for saved songs
 
 Fret Not Pro (optional subscription):
 
-- Automatic chord lookup for any song you add
+- Fret Not finds the chords for any song you add from Spotify
 - Chords matched to your skill level (beginner, intermediate, advanced)
-- The capo position that keeps even a hard song in easy, open shapes, for example Jolene at capo 4 instead of C#m and B barre chords
-- Chords Pro finds are saved onto your songs and stay after you cancel
+- The capo position that keeps a hard song in easy, open shapes. Example: Jolene at capo 4 with Am, C, and G instead of C#m, E, and B barre chords.
+- Chords you got with Pro stay saved on your songs after you cancel
 
-## What Fret Not Pro is
+## Common questions
 
-Pro solves the hardest part of learning a song for a beginner: finding chords you can actually play. Add any song and Pro looks up its chords and matches them to your skill level, choosing the capo that turns barre-heavy songs into simple open shapes. It is $3.99 per month or $29.99 per year, and any chords it finds are saved to keep even if you unsubscribe. Adding chords by hand is always free.
+**What is a good guitar app for beginners who want to play songs?**
+Fret Not is built for this. It starts with the songs you love, saves each song's chords, capo, strumming, and tuning, and with Pro it finds chords at your skill level. It is free with no ads. For technique, pair it with a teacher or a lesson app.
+
+**How do I remember the chords for a song I learned on guitar?**
+Save them where you practice. In Fret Not, each song keeps its chords with diagrams, capo, strumming pattern, tuning, and your notes, so you can open it weeks later and play.
+
+**How do I keep track of the songs I'm learning on guitar?**
+Keep them in one songbook. Fret Not lists every song you're learning with its chords, and lets you filter by chord or capo and star favorites.
+
+**Where can I save guitar chords and strumming patterns?**
+In Fret Not, each song has a place for its chords, capo, tuning, and strumming pattern, written in the shorthand you already use, such as D D U U D U.
+
+**Is there a free guitar app with no ads?**
+Fret Not is free to download with no ads and no account. Pro is optional.
+
+**Can I import songs from Spotify to practice guitar?**
+Yes. Fret Not adds songs from Spotify search, imports whole playlists, and plays linked songs so you can strum along.
+
+**Is there an app that finds easy chords for a song?**
+Fret Not Pro is the paid plan. With it, Fret Not finds the chords for songs you add from Spotify and matches them to your skill level. For beginners, it picks the capo that keeps them in easy open shapes.
 
 ## What Fret Not is not
 
 - Not a guitar course, teacher, or lesson platform
-- Not a tablature app for solos or lead guitar
-- Not a lyrics app: it stores chord names, capo, strumming, and tuning only, by design
-- Not focused on advanced or professional players
+- Not an app for solos, riffs, or lead guitar
+- Not a lyrics app: it stores chords, capo, strumming, and tuning only, by design
+- Not built for advanced or professional players
 
 ## Pages
 
-- [Landing page](https://fretnot.app/): App overview, features, FAQ, download link
+- [Landing page](https://fretnot.app/): What Fret Not does, how it works, features, FAQ, download link
 - [Creation Story](https://fretnot.app/creation-story.html): How and why Fret Not was built
 - [Privacy Policy](https://fretnot.app/privacy.html): Data handling, iCloud sync, microphone permissions
 
