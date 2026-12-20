@@ -416,11 +416,13 @@
       .c3 .tags li { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff; }
       .c3 .shot { filter:drop-shadow(0 28px 36px rgba(0,0,0,.4)); --r:2deg; }
       .c4 { color:var(--paper); } .c4 > .inner { background-color:var(--paper); color:var(--ink); }
-      .c2 > .inner, .c3 > .inner, .c4 > .inner { padding:64px 0 80px; }
+      .c3 > .inner, .c4 > .inner { padding:64px 0 80px; }
       .c2, .c3, .c4 { padding:0; }
 
       /* Step 2: toggle between typing chords in and Pro, driving the demo */
-      .s2 { display:grid; gap:24px; grid-template-areas:"head" "toggle" "demo" "panels"; }
+      .s2 { display:grid; gap:18px; grid-template-areas:"head" "toggle" "demo" "panels"; }
+      .c2 > .inner { padding:48px 0 56px; }
+      .c2 .lede { margin-top:10px; }
       .s2-head { grid-area:head; } .s2-toggle { grid-area:toggle; } .s2-demo { grid-area:demo; display:flex; justify-content:center; } .s2-panels { grid-area:panels; }
       .c2 .lede { color:var(--ink); }
       .seg { position:relative; display:grid; grid-template-columns:1fr 1fr; padding:5px; border-radius:999px; background:rgba(255,255,255,.45); }
@@ -434,22 +436,13 @@
       .seg-btn[aria-pressed="true"] small { background:#fff; color:var(--ink); }
       .c2 .fretnot-demo { transform:rotate(-1.5deg); filter:drop-shadow(0 26px 40px rgba(110,45,0,.35)); transition:transform .6s var(--spring); }
       .c2 .fretnot-demo.flip { transform:rotate(1.5deg) scale(1.02); }
-      .panel { background:#fff; color:var(--ink); border-radius:22px; padding:20px; box-shadow:0 18px 40px rgba(110,45,0,.22); }
-      .panel h3 { margin:0; font-weight:800; font-size:22px; letter-spacing:-0.01em; line-height:1.15; }
-      .panel p { margin:8px 0 0; font-size:16px; line-height:1.55; color:var(--mute); }
-      .js .panel.show { animation:panelIn .55s var(--ease); }
-      @keyframes panelIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
-      .swap { display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; margin-top:16px; font-family:"Gabarito",sans-serif; font-weight:900; font-size:22px; line-height:1; }
-      .swap s { position:relative; text-decoration:none; color:var(--mute); }
-      .swap s::after { content:""; position:absolute; left:-4%; top:52%; height:3px; width:108%; background:var(--orange); border-radius:3px; transform-origin:left; transform:scaleX(1) rotate(-4deg); }
-      .js .swap s::after { transform:scaleX(0) rotate(-4deg); transition:transform .6s var(--ease) .3s; }
-      .js .show .swap s::after { transform:scaleX(1) rotate(-4deg); }
-      .swap span { background:var(--orange); color:#fff; padding:9px 14px; border-radius:14px; }
-      .js .swap span { opacity:0; transform:scale(.6) rotate(-6deg); transition:opacity .4s var(--ease) .85s, transform .6s var(--spring) .85s; }
-      .js .show .swap span { opacity:1; transform:rotate(-2deg); }
-      .note-swap { margin:10px 0 0; font-size:22px; line-height:1; color:var(--orange); transform:rotate(-3deg); transform-origin:left; }
-      .panel .fine { margin-top:12px; font-size:14px; }
-      .panel .fine a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:3px; }
+      .c2 .fnd-stage { min-height:232px; }
+      .s2-panels { display:grid; }
+      .panel { grid-area:1/1; margin:0; font-size:17px; line-height:1.55; color:var(--ink); max-width:34em; }
+      .panel[hidden] { display:block; visibility:hidden; }
+      .panel a { color:var(--ink); font-weight:700; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+      .js .panel.show { animation:panelIn .45s var(--ease); }
+      @keyframes panelIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 
       /* Step 1 screenshot placeholder */
       .shot-slot { width:min(290px,72vw); aspect-ratio:960/1962; border-radius:42px; border:3px dashed rgba(61,46,31,.25); background:repeating-linear-gradient(135deg, rgba(229,112,32,.07) 0 14px, transparent 14px 28px); display:grid; place-items:center; text-align:center; padding:24px; color:var(--mute); font-size:15px; font-weight:700; }
@@ -518,9 +511,8 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation:none !important; transition:none !important; }
-        .js [data-reveal], .js .hero h1 .w, .js .hero .sub, .js .hero .lede, .js .cta-row, .js .hero .kicker, .js .phone-stage img, .js .tags li, .js .swap span { opacity:1 !important; transform:none !important; }
+        .js [data-reveal], .js .hero h1 .w, .js .hero .sub, .js .hero .lede, .js .cta-row, .js .hero .kicker, .js .phone-stage img, .js .tags li{ opacity:1 !important; transform:none !important; }
         .js .u path { stroke-dashoffset:0; }
-        .js .swap s::after { transform:scaleX(1) rotate(-4deg); }
         .js .panel.show { animation:none; }
         .js .steps-overview:not(.in) { --draw:1; }
         .js .steps-overview:not(.in) .num { transform:none; }
@@ -618,7 +610,7 @@
         <div class="s2-head" data-reveal>
           <div class="step-tag"><em>2</em>Step two</div>
           <h2 class="h2">Add the&nbsp;chords.</h2>
-          <p class="lede">Get chords your fingers can play today. Type in the ones you have, or let Fret Not Pro find them at your&nbsp;level.</p>
+          <p class="lede">Get chords your fingers can play&nbsp;today.</p>
         </div>
         <div class="s2-toggle" data-reveal style="--i:1">
           <div class="seg" role="group" aria-label="Ways to add chords">
@@ -645,17 +637,8 @@
           </div>
         </div>
         <div class="s2-panels" data-reveal style="--i:3" aria-live="polite">
-          <div class="panel show" data-panel="manual">
-            <h3>Type them in</h3>
-            <p>Already have the chords? Type them in, and each one gets a finger-by-finger diagram. You add the shapes and the capo yourself, from YouTube tutorials or other sites and&nbsp;apps.</p>
-          </div>
-          <div class="panel" data-panel="pro" hidden>
-            <h3>Get chords at your skill level</h3>
-            <p>Pro looks up the chords and matches them to your level, with the capo that keeps even a hard song in open shapes you can&nbsp;play.</p>
-            <div class="swap" aria-label="Jolene: C sharp minor, E, B becomes A minor, C, G at capo 4"><s>C#m &middot; E &middot; B</s><span>Am &middot; C &middot; G, capo 4</span></div>
-            <p class="note-swap hand" aria-hidden="true">same song, easier shapes</p>
-            <p class="fine">Pro costs $3.99 a month or $29.99 a year, and everything else stays free. <a href="#faq">More about Pro</a></p>
-          </div>
+          <p class="panel show" data-panel="manual">Type in the chords you have, from YouTube tutorials or other sites and apps. Each one gets a finger-by-finger&nbsp;diagram.</p>
+          <p class="panel" data-panel="pro" hidden>Pro looks up the chords and matches them to your level, with the capo that keeps them in open shapes. $3.99 a month or $29.99 a year. <a href="#faq">More about Pro</a></p>
         </div>
       </div>
     </div>
