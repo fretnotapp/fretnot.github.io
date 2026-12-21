@@ -102,7 +102,7 @@
 
     <div class="privacy-content">
         <h1>Privacy Policy</h1>
-        <p class="last-updated"><strong>Last Updated:</strong> August 10, 2026</p>
+        <p class="last-updated"><strong>Last Updated:</strong> December 21, 2026</p>
 
         <p>At Fret Not, your privacy is our priority. This Privacy Policy explains how the Fret Not mobile application ("App") collects, uses, and protects your information.</p>
 
@@ -201,10 +201,21 @@
         <h3>AI-Powered Chord Lookup</h3>
         <p>When you look up chords for a song, the App uses an AI service to identify them:</p>
         <ul>
-            <li>The App sends the song's title, artist, and a detected musical key to our secure backend server (hosted on Netlify), which forwards them to Anthropic's Claude API to identify the chords. The service may also perform a web search to help verify the answer.</li>
-            <li>Only the song title, artist, and detected key are sent. No personal information, account, or device identity is included.</li>
+            <li>The App sends the song's title, artist, and the song's key (from Songstats, see below) to our secure backend server (hosted on Netlify), which forwards them to Anthropic's Claude API to identify the chords. The service may also perform a web search to help verify the answer.</li>
+            <li>Only the song title, artist, and the song's key are sent to Anthropic. No personal information, account, or device identity is included.</li>
+            <li>The request to our own backend also includes the App's anonymous identifier (described above). Our backend uses it only to apply the monthly lookup limit, and it is never passed to Anthropic.</li>
             <li>Anthropic processes this data solely to return chord results and is subject to its own <a href="https://www.anthropic.com/legal/privacy" target="_blank">Privacy Policy</a>.</li>
             <li>Results may be cached, both on your device and on our backend, so repeated lookups of the same song don't need to be re-sent.</li>
+        </ul>
+        <p>If the AI lookup can't identify a song, our server may try to detect its chords from the song's public 30-second preview. To find the preview, our server sends the song title and artist to Apple's iTunes Search API. The request comes from our server, so Apple never sees your device or IP address. Our chord-detection service, hosted on Google Cloud, receives the song title, artist, and Spotify track ID, downloads the preview, and analyzes it. The preview is deleted right after the analysis. Only the detected chord names are kept, stored with the song's Spotify track ID. No audio from your device or microphone is ever used.</p>
+
+        <h3>Song Key Detection</h3>
+        <p>For songs linked to Spotify, our backend server sends the song's Spotify track ID to Songstats to get the song's key and tempo:</p>
+        <ul>
+            <li>Only the Spotify track ID is sent. No song title, artist, personal information, Support ID, or device identity is included.</li>
+            <li>Songs you enter manually (not linked to Spotify) are never sent.</li>
+            <li>Songstats returns the song's key, whether it is major or minor, its tempo, and its danceability, energy, and valence.</li>
+            <li>These results are cached in our database by Spotify track ID so we don't need to ask twice. This cache contains no personal information. The key is also saved with your song on your device and in iCloud (if enabled).</li>
         </ul>
 
         <h3>Subscriptions &amp; Payments</h3>
@@ -225,7 +236,10 @@
             <li><strong>To Apple (App Store / StoreKit):</strong> Subscription purchases and payment processing are handled by Apple. We never receive your payment-card details</li>
             <li><strong>To iCloud:</strong> If you enable iCloud Sync, your data syncs to your personal iCloud account (managed by Apple)</li>
             <li><strong>To Spotify:</strong> When you search for and link songs, your song search queries and track lookups are sent to Spotify's API (through our secure backend) to retrieve public catalog metadata (song titles, artists, album art)</li>
-            <li><strong>To Anthropic (Claude API):</strong> When you look up chords, the song's title, artist, and detected key are sent through our secure backend to Anthropic's Claude API to identify the chords. No personal information or identity is included</li>
+            <li><strong>To Anthropic (Claude API):</strong> When you look up chords, the song's title, artist, and key (from Songstats) are sent through our secure backend to Anthropic's Claude API to identify the chords. No personal information or identity is included</li>
+            <li><strong>To Songstats:</strong> For songs linked to Spotify, only the Spotify track ID is sent through our secure backend to Songstats to retrieve the song's key and tempo. No personal information or identity is included. Manually-entered songs are never sent</li>
+            <li><strong>To Apple (iTunes Search API):</strong> If the AI lookup can't identify a song, our server sends the song's title and artist to Apple's iTunes Search API to find its public 30-second preview. The request comes from our server, not your device</li>
+            <li><strong>To Google Cloud:</strong> Our chord-detection service, hosted on Google Cloud, receives the song's title, artist, and Spotify track ID to detect chords from the public preview. No audio from your device is sent</li>
             <li><strong>Anonymous Song Data (Supabase):</strong> Unless you opt out, when you save a Spotify-linked song the Spotify track ID, title, artist, chords, capo, and tuning (plus how our chord suggestions performed) are sent to our secure database (Supabase), keyed to your anonymous identifier, to improve chord suggestions. Manually-entered songs are never submitted. This data is never sold or shared outside the Fret Not app ecosystem</li>
             <li><strong>Subscription Records (Supabase):</strong> For subscribers, subscription status, plan, product identifier, expiration, environment, and Apple's original transaction identifier are stored in Supabase, keyed to your anonymous identifier</li>
             <li><strong>Anonymous Analytics:</strong> Usage patterns are sent to Firebase (Google Analytics for Firebase), Amplitude (Amplitude, Inc.), and our secure database to help us improve the app. No personal information or notes are included; for Spotify-linked songs an anonymous Spotify track identifier may be attached</li>
@@ -239,6 +253,8 @@
             <li><strong>On Your Device:</strong> Your personal song library, custom chords, and settings are stored locally on your iPhone/iPad using iOS's secure storage mechanisms</li>
             <li><strong>Our Secure Database (Supabase):</strong> Anonymous usage events, anonymous Spotify-linked song data and chord-suggestion performance data, and subscription records are stored in Supabase (a secure cloud database with industry-standard encryption), keyed to your anonymous identifier and containing no personal identity</li>
             <li><strong>Our Backend (Netlify):</strong> Chord lookup results (song title, artist, key, and the returned chords) may be cached on our backend so repeated lookups don't need to be re-sent. This cache contains no personal or identifying information</li>
+            <li><strong>Song Key and Tempo Cache (Supabase):</strong> Key and tempo results from Songstats are cached in Supabase by Spotify track ID. This cache contains no personal data</li>
+            <li><strong>Detected Chords Cache:</strong> Chord names detected from a song's public preview are stored by Spotify track ID. The preview itself is deleted right after analysis. This cache contains no personal data</li>
         </ul>
 
         <p>We implement industry-standard security measures:</p>
@@ -272,7 +288,7 @@
 
         <h2>Third-Party Services</h2>
 
-        <p>Fret Not relies on the following third-party processors. Each handles only the limited data described above and is bound by its own privacy policy: Anthropic, Google (Firebase), Amplitude, Inc., Supabase, Spotify, and Apple.</p>
+        <p>Fret Not relies on the following third-party processors. Each handles only the limited data described above and is bound by its own privacy policy: Anthropic, Songstats, Google (Firebase and Google Cloud), Amplitude, Inc., Supabase, Spotify, and Apple.</p>
 
         <h3>Spotify</h3>
         <p>When using Spotify features, you interact with Spotify's services subject to their <a href="https://www.spotify.com/legal/privacy-policy/" target="_blank">Privacy Policy</a>.</p>
@@ -284,7 +300,16 @@
         <p>Fret Not Premium subscriptions are purchased and billed through the Apple App Store, subject to Apple's <a href="https://www.apple.com/legal/privacy/" target="_blank">Privacy Policy</a>.</p>
 
         <h3>Anthropic (Claude)</h3>
-        <p>When you use AI-powered chord lookup, the song title, artist, and detected key are processed by Anthropic's Claude API to identify chords, subject to Anthropic's <a href="https://www.anthropic.com/legal/privacy" target="_blank">Privacy Policy</a>.</p>
+        <p>When you use AI-powered chord lookup, the song title, artist, and key (from Songstats) are processed by Anthropic's Claude API to identify chords, subject to Anthropic's <a href="https://www.anthropic.com/legal/privacy" target="_blank">Privacy Policy</a>.</p>
+
+        <h3>Songstats</h3>
+        <p>For songs linked to Spotify, the Spotify track ID is sent to Songstats (The Stats Company Limited) to provide the song's key and tempo, subject to Songstats' <a href="https://songstats.com/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+
+        <h3>Google Cloud</h3>
+        <p>Our chord-detection service is hosted on Google Cloud. It receives the song title, artist, and Spotify track ID to detect chords from a song's public preview, subject to the <a href="https://cloud.google.com/terms/cloud-privacy-notice" target="_blank">Google Cloud Privacy Notice</a>.</p>
+
+        <h3>Apple iTunes Search API</h3>
+        <p>To find a song's public 30-second preview, our server sends the song title and artist to Apple's iTunes Search API, subject to Apple's <a href="https://www.apple.com/legal/privacy/" target="_blank">Privacy Policy</a>.</p>
 
         <h3>Google Firebase</h3>
         <p>Anonymous, aggregated usage analytics are collected using Firebase Analytics (Google Analytics for Firebase), subject to Google's <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>.</p>
@@ -302,6 +327,7 @@
         <h2>Data Retention</h2>
 
         <p>Your personal data is retained locally on your device and in your iCloud account (if sync is enabled) until you delete it. We do not store your personal data on our servers. Anonymous usage events, anonymous Spotify-linked song and chord-suggestion data, subscription records, and cached chord-lookup results may be retained in our secure database (Supabase), keyed to your anonymous identifier; these contain no personal or identifying information. You can request deletion of the data associated with your Support ID by contacting us.</p>
+        <p>Key and tempo data from Songstats is kept only while our agreement with Songstats is active. If that agreement ends, we delete it from our database within 30 days. Keys already saved with your songs on your device or in iCloud stay there.</p>
 
         <h2>International Users</h2>
 
