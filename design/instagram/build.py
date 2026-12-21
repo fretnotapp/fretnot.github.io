@@ -1,4 +1,4 @@
-"""Writes the 9 launch posts as HTML (1080x1350). Render them with render.sh.
+"""Writes the launch posts (and later one-off posts, like 10-christmas) as HTML (1080x1350). Render them with render.sh.
 
 Every post leads with the problem (headline), then the Fret Not feature that solves it (sub line).
 Themes: cream, orange, dark, photo. Visuals: phone screenshot, or a graphic drawn in HTML.
@@ -45,6 +45,11 @@ POSTS = [
          h="Find any song in&nbsp;seconds.",
          sub="Search Spotify or bring in a whole playlist, and it&rsquo;s ready to&nbsp;practice.",
          pt=420, visual="phone:add_song_search"),
+    # After the launch: posted the day after Christmas, for people who just got a guitar.
+    dict(slug="10-christmas", theme="dark", kicker="New guitar",
+         h="Got a guitar for&nbsp;Christmas?",
+         sub="Be the 10% still playing next&nbsp;Christmas.",
+         visual="picks"),
 ]
 
 CSS = """
@@ -117,6 +122,16 @@ h1{margin-top:34px;font-size:82px;color:var(--h);max-width:900px}
 .part .pills{margin:0}
 .part strong{font-family:Gabarito;font-weight:850;font-size:38px;color:#B35A00}
 .scrib{margin:4px 0 0;font-size:40px;color:#B35A00;transform:rotate(-1.5deg)}
+/* picks: 9 in 10 quit, you're the orange one */
+.picks{position:absolute;left:72px;right:72px;top:500px;display:grid;grid-template-columns:repeat(5,1fr);row-gap:34px;justify-items:center;z-index:2}
+.picks svg{width:132px;height:158px}
+.picks .gone path{fill:rgba(255,251,245,.13)}
+.picks .you{position:relative;transform:rotate(-10deg) scale(1.12)}
+.picks .you path{fill:#E57020}
+.picks .you svg{overflow:visible;filter:drop-shadow(0 14px 22px rgba(229,112,32,.45))}
+.picks .you b{position:absolute;left:0;right:0;top:52px;text-align:center;font-family:Gabarito;font-weight:850;font-size:34px;color:#2F2318}
+.stat{position:absolute;left:72px;right:72px;top:960px;font-size:30px;font-weight:700;line-height:1.35;color:#E9D8C1;z-index:2}
+.stat strong{color:#FFFBF5}
 /* clutter */
 .sheet{position:absolute;left:72px;right:72px;top:500px;z-index:0}
 .sheet div{height:22px;border-radius:11px;background:rgba(47,35,24,.14);margin-bottom:26px}
@@ -191,6 +206,14 @@ def visual(p):
                 '<div class="clean"><div class="song"><div class="art">♪</div>'
                 '<div><b>Riptide</b><span>Vance Joy</span></div></div>'
                 '<div class="pills"><i>Am</i><i>G</i><i>C</i><i class="c">Capo 1</i></div></div>')
+    if v == "picks":
+        pick = '<svg viewBox="0 0 100 120"><path d="M50 4C80 4 96 14 96 34C96 62 66 92 50 116C34 92 4 62 4 34C4 14 20 4 50 4Z"/></svg>'
+        cells = "".join(f'<div class="gone">{pick}</div>' for _ in range(9))
+        cells = cells[:4 * len(f'<div class="gone">{pick}</div>')] + f'<div class="you">{pick}<b>You</b></div>' + cells[4 * len(f'<div class="gone">{pick}</div>'):]
+        return ('<div class="ring" style="width:760px;height:760px;right:-440px;top:-420px"></div>'
+                f'<div class="picks">{cells}</div>'
+                '<p class="stat"><strong>9 in 10 beginners quit within a year.</strong> Most within the first 90&nbsp;days. '
+                'Save the songs you love in Fret&nbsp;Not, and keep&nbsp;practicing.</p>')
     raise ValueError(v)
 
 

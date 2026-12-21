@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Rebuilds the 9 posts: writes the HTML from build.py, then renders each to a 1080x1350 PNG.
+# Rebuilds the posts: writes the HTML from build.py, then renders each to a 1080x1350 PNG.
 cd "${0:A:h}"
 python3 -I build.py
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-for f in [1-9]-*.html; do
+for f in [0-9]*-*.html; do
   "$C" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 \
     --window-size=1080,1350 --virtual-time-budget=8000 --screenshot="$PWD/${f%.html}.png" "file://$PWD/$f" 2>/dev/null
 done
