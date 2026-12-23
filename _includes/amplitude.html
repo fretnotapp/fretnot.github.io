@@ -4,4 +4,23 @@
   // Amplitude ingestion key, public by design; move to an env var when you set up environments.
   window.amplitude.init("1bca0b0eb020803ab9b1491244d78c5c", { autocapture: true });
   window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
+  // Custom events. Links to the App Store carry data-cta="<location>".
+  // Capture phase, so toggles and FAQs are read before the click changes them.
+  document.addEventListener('click', e => {
+    const track = (name, props) => window.amplitude.track(name, props);
+
+    const cta = e.target.closest('[data-cta]');
+    if (cta) return track('App Store Clicked', { location: cta.dataset.cta, page: location.pathname });
+
+    const btn = e.target.closest('.seg-btn');
+    if (btn) {
+      if (btn.getAttribute('aria-pressed') === 'true') return; // already selected
+      if (btn.dataset.plan) track('Plan Toggled', { plan: btn.dataset.plan });
+      if (btn.dataset.mode) track('Chord Mode Toggled', { mode: btn.dataset.mode });
+      return;
+    }
+
+    const faq = e.target.closest('#faq summary');
+    if (faq && !faq.parentElement.open) track('FAQ Opened', { question: faq.textContent.trim() });
+  }, true);
 </script>
