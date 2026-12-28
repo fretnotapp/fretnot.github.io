@@ -68,7 +68,7 @@ Save them where you practice. In Fret Not, each song keeps its chords with diagr
 Keep them in one songbook. Fret Not lists every song you're learning with its chords, and lets you filter by chord or capo and star favorites.
 
 **Where can I save guitar chords and strumming patterns?**
-In Fret Not, each song has a place for its chords, capo, tuning, and strumming pattern, written in the shorthand you already use, such as D D U U D U.
+In Fret Not, each song has a place for its chords, capo, tuning, and strumming pattern. Pick a common pattern or build your own with up and down arrows, then press play to hear it.
 
 **Is there a free guitar app with no ads?**
 Fret Not is free to download with no ads and no account. Pro is optional.
